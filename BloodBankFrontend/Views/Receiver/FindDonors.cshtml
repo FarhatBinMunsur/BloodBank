@@ -1,0 +1,71 @@
+﻿@model List<UserViewModel>
+
+<div class="row">
+    <h1 class="text-capitalize fw-bold mb-4 col-10">User Operations</h1>
+
+    @* <a class="col-2 btn btn-success mb-4 justify-content-end" asp-action="Createuser" asp-controller="user">Create user</a> *@
+
+</div>
+
+
+@if (TempData["NoDonor"] != null)
+{
+    <div class="alert alert-warning alert-dismissible fade show">
+        @TempData["NoDonor"]
+        <button type="button" class="btn-close btn btn-success"
+                data-bs-dismiss="alert"></button>
+    </div>
+}
+
+
+<table class="table table-primary">
+    <thead>
+        <tr class="table table-warning">
+            
+            <th>Username</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Blood Group</th>
+            <th>Last Donation Date</th>
+            <th>Is Ready?</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                
+                <td>@user.UserName</td>
+                <td>@user.Email</td>
+                <td>@user.Location</td>
+                <td>@user.BloodGroup</td>
+                
+                <td>@user.LastDonate</td>
+
+                
+                @{
+                    string isready;
+                    if (user.LastDonate == null) isready = "Not Ready";
+
+                    else
+                    {
+                        var timespan = (DateTime.Now - user.LastDonate);
+
+                        if (timespan.Value.TotalDays > 120) isready = "Ready";
+                        else isready = "Not Ready";
+                    }
+
+                }
+
+                <td class="@(isready == "Ready" ? "text-bg-success" : "text-bg-danger")">@isready</td>
+                <td>
+                    @* <a class="btn btn-warning" asp-action="Edit" asp-controller="user" asp-route-id="@user.Id">Edit</a> *@
+                    <a class="btn btn-danger" asp-controller="Receiver" asp-action="DonorDetails" asp-route-id="@user.Id" asp-route-page="">Details & Request</a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

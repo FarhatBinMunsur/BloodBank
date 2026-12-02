@@ -1,0 +1,6 @@
+@BloodBankBackend_HostAddress = http://localhost:5138
+
+GET {{BloodBankBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

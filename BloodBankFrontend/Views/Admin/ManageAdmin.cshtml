@@ -1,0 +1,57 @@
+﻿@model List<UserViewModel>
+
+<div class="row">
+    <h1 class="text-capitalize fw-bold mb-4 col-10">Admin Operations</h1>
+
+    <a class="col-2 btn btn-success mb-4 justify-content-end" asp-action="CreateAdmin" asp-controller="Admin">Create Admin</a>
+
+</div>
+
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible">
+        @TempData["Error"]
+        <button type="button" class="btn btn-close btn-danger"
+                data-bs-dismiss="alert" value="oK"></button>
+    </div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+        <button type="button" class="btn-close btn btn-success"
+                data-bs-dismiss="alert"></button>
+    </div>
+}
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Action</th>
+
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var admin in Model)
+        {
+            <tr>
+                <td>@admin.Id</td>
+                <td>@admin.UserName</td>
+                <td>@admin.Email</td>
+                <td>@admin.Location</td>
+                <td>
+                    <a class="btn btn-warning" asp-action="Edit" asp-controller="Admin" asp-route-id="@admin.Id">Edit</a>
+                    <a class="btn btn-danger" asp-controller="Admin" asp-action="Delete" asp-route-did="@admin.Id" asp-route-page="ManageUser">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

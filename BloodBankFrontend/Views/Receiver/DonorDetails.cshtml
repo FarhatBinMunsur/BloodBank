@@ -1,0 +1,88 @@
+﻿@model UserViewModel
+
+<div class="row">
+
+    <div class="col-6">
+        <h1>Donor Details</h1>
+
+        <table class="table">
+
+            <tr>
+                <th>Donor Name</th>
+                <td>@Model.UserName</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>@Model.Email</td>
+            </tr>
+
+            <tr>
+                <th>Donor BloodGroup</th>
+                <td>@Model.BloodGroup</td>
+            </tr>
+
+            <tr>
+                <th>Donor Location</th>
+                <td>@Model.Location</td>
+            </tr>
+
+            <tr>
+                <th>Donor Last Donated at</th>
+                <td>@Model.LastDonate</td>
+            </tr>
+
+            <tr>
+                <th>Donor Name</th>
+                <td>@Model.UserName</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="col-6">
+        <h1 class="text-center">Request Donation</h2>
+
+            <form asp-action="SendDonationRequest" asp-controller="Receiver" method="post" >
+
+                <input type="hidden" asp-for="BloodGroup" value="@Model.BloodGroup"/>
+                <input type="hidden" value="@Model.Id" name="DonorId" />
+            <div class="mb-3">
+                <label class="form-label">Blood Quantity (Bags)</label>
+                <input type="number" class="form-control" min="1" max="3"/>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Hospital Name</label>
+                    <input type="text" name="HospitalName" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Hospital Location</label>
+                    <input type="text" class="form-control" name="HospitalLocation" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Required Date</label>
+                    <input type="date" class="form-control" name="RequiredDate" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Contact Number</label>
+                    <input type="tel" class="form-control" name="ContactNumber" />
+            </div>
+
+                <div class="mb-3">
+                    <label>Additional Information (Optional)</label>
+                    <textarea name="AdditionalInformation"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Enter any additional details...">
+                    </textarea>
+                </div>
+
+            <button type="submit" class="btn btn-danger">
+                Send Request
+            </button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,148 @@
+﻿@model List<ReadBloodRequestViewModel>
+
+@{
+    ViewData["Title"] = "My Blood Requests";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold">My Blood Requests</h3>
+            <p class="text-muted fw-bold mb-0">
+                Track your all blood requests .
+            </p>
+        </div>
+
+        <span class="badge bg-danger fs-6">
+            Total: @Model.Count
+        </span>
+    </div>
+
+    @if (TempData["noData"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["noData"]
+        </div>
+    }
+
+    @if (TempData["Deleted"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Deleted"]
+        </div>
+    }
+
+    </div>
+                <table class="table table-dark" >
+
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>Donor Name</th>
+                            <th>Blood Group</th>
+                            <th>Quantity</th>
+                            <th>Hospital</th>
+                            <th>Required Date</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                            <th>Information</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var request in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">
+                                    @request.DonorName
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-danger">
+                                        @request.BloodGroup
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @request.Quantity
+                                </td>
+
+                                <td>
+                                    <div class="fw-semibold">
+                                        @request.HospitalName
+                                        @request.HospitalLocation
+                                    </div>
+
+                                    
+                                    
+                                </td>
+
+                                <td>
+                                    @request.RequiredDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+                                    @request.DonorContactNumber
+                                </td>
+
+                                
+                                @{
+                                        if (request.Status == "Pending")
+                                    {
+                                        <td class="text-bg-warning">
+                                            Pending
+                                        </td>
+                                    }
+                                    else if (request.Status == "Accepted")
+                                    {
+                                        <td class="text-bg-success">
+                                            Accepted
+                                        </td>
+                                    }
+                                    else if (request.Status == "Rejected")
+                                    {
+                                        <td class="text-bg-danger">
+                                            Rejected
+                                        </td>
+                                    }
+                                    else if (request.Status == "Cancelled")
+                                    {
+                                        <td class="text-bg-primary">
+                                            Cancelled
+                                        </td>
+                                    }
+                                    @* else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            @request.Status
+                                        </span>
+                                    } *@
+                                }
+
+                                <td>
+                                    <span>@request?.AdditionalInformation</span>
+                                </td>
+
+                                @{
+                                    if (request.Status != "Pending")
+                                    {
+                                           <td class="text-bg-info">Unavailable</td>                    
+                                    }
+
+                                    else
+                                        {
+                                            <td class="bg-info align-content-center">
+                                                <a class="btn btn-danger" asp-action="CancelRequest" asp-controller="Receiver" asp-route-id="@request.RequestId">Cancel</a>
+                                            </td>
+                                        }
+
+                                }
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+

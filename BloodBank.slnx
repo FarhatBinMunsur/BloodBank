@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BloodBankBackend/BloodBankBackend.csproj" />
+  <Project Path="BloodBankFrontend/BloodBankFrontend.csproj" />
+</Solution>

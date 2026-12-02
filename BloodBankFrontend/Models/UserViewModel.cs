@@ -1,0 +1,15 @@
+﻿namespace BloodBankFrontend.Models
+{
+    public class UserViewModel
+    {
+        public Guid Id { get; set; }
+        public string UserName { get; set; }
+        public string Email { get; set; }
+        public string Role { get; set; }
+
+        public string Location {  get; set; }
+        public string? BloodGroup { get; set; }
+
+        public DateTime? LastDonate { get; set; } = DateTime.MinValue;
+    }
+}

@@ -1,0 +1,112 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = BloodBankFrontend
+build_property.RootNamespace = BloodBankFrontend
+build_property.ProjectDir = D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 10.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Admin/CreateAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ3JlYXRlQWRtaW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Admin/DashBoard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaEJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Admin/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Admin/ManageAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cTWFuYWdlQWRtaW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Admin/ManageUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cTWFuYWdlVXNlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Donor/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9ub3JcRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Login/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9naW5cTG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Receiver/DashBoard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVjZWl2ZXJcRGFzaEJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Receiver/DonorDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVjZWl2ZXJcRG9ub3JEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Receiver/FindDonors.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVjZWl2ZXJcRmluZERvbm9ycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Receiver/MyRequests.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVjZWl2ZXJcTXlSZXF1ZXN0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Shared/_AdminSidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZG1pblNpZGViYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Shared/_DonorSidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Eb25vclNpZGViYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Shared/_ReceiverSidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9SZWNlaXZlclNpZGViYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/VUser/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVlVzZXJcUmVnaXN0ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-enslzkb0an

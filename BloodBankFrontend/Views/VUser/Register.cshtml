@@ -1,0 +1,363 @@
+﻿@model BloodBankFrontend.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+
+
+<head>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+
+<body class="bg-danger-subtle">
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+
+                <div class="card border-0 shadow rounded-4">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <!-- Header -->
+                        <div class="text-center mb-4">
+
+                            <div class="d-flex justify-content-center align-items-center gap-2 mb-3">
+
+                                <div class="bg-danger text-white rounded-3 p-2 fw-bold fs-4">
+                                    B
+                                </div>
+
+                                <h3 class="fw-bold mb-0">BloodBank</h3>
+
+                            </div>
+
+                            <h4 class="fw-bold">Create an Account</h4>
+
+                            <p class="text-secondary">
+                                Register to become a donor or request blood.
+                            </p>
+
+                        </div>
+
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger mt-3">
+                                @ViewBag.Error
+                            </div>
+                        }
+
+                        <form asp-controller="VUser" asp-action="Register" method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly"
+                                 class="text-danger small mb-3">
+                            </div>
+
+                            <div class="row">
+
+                                <!-- User Name -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label asp-for="UserName"
+                                           class="form-label fw-medium">
+                                        User Name
+                                    </label>
+
+                                    <input asp-for="UserName"
+                                           class="form-control rounded-3"
+                                           placeholder="Enter your name" />
+
+                                    <span asp-validation-for="UserName"
+                                          class="text-danger small">
+                                    </span>
+
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label asp-for="Email"
+                                           class="form-label fw-medium">
+                                        Email
+                                    </label>
+
+                                    <input asp-for="Email"
+                                           type="email"
+                                           class="form-control rounded-3"
+                                           placeholder="name@example.com" />
+
+                                    <span asp-validation-for="Email"
+                                          class="text-danger small">
+                                    </span>
+
+                                </div>
+
+                                <!-- Password -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label asp-for="Password"
+                                           class="form-label fw-medium">
+                                        Password
+                                    </label>
+
+                                    <input asp-for="Password"
+                                           type="password"
+                                           class="form-control rounded-3"
+                                           placeholder="Enter password" />
+
+                                    <span asp-validation-for="Password"
+                                          class="text-danger small">
+                                    </span>
+
+                                </div>
+
+                                <!-- Confirm Password -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label asp-for="ConfirmPassword"
+                                           class="form-label fw-medium">
+                                        Confirm Password
+                                    </label>
+
+                                    <input asp-for="ConfirmPassword"
+                                           type="password"
+                                           class="form-control rounded-3"
+                                           placeholder="Confirm password" />
+
+                                    <span asp-validation-for="ConfirmPassword"
+                                          class="text-danger small">
+                                    </span>
+
+                                </div>
+
+                                <!-- Phone Number -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label asp-for="PhoneNumber"
+                                           class="form-label fw-medium">
+                                        Phone Number
+                                    </label>
+
+                                    <input asp-for="PhoneNumber"
+                                           type="tel"
+                                           class="form-control rounded-3"
+                                           placeholder="01XXXXXXXXX"
+                                           maxlength="11" />
+
+                                    <span asp-validation-for="PhoneNumber"
+                                          class="text-danger small">
+                                    </span>
+
+                                </div>
+
+                                <!-- Role -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label asp-for="Role"
+                                           class="form-label fw-medium">
+                                        Register As
+                                    </label>
+
+                                    <div class="d-flex gap-4 mt-2">
+
+                                        <div class="form-check">
+
+                                            <input class="form-check-input"
+                                                   type="radio"
+                                                   asp-for="Role"
+                                                   value="Donor"
+                                                   id="donor" />
+
+                                            <label class="form-check-label"
+                                                   for="donor">
+                                                Donor
+                                            </label>
+
+                                        </div>
+
+                                        <div class="form-check">
+
+                                            <input class="form-check-input"
+                                                   type="radio"
+                                                   asp-for="Role"
+                                                   value="Receiver"
+                                                   id="receiver" />
+
+                                            <label class="form-check-label"
+                                                   for="receiver">
+                                                Receiver
+                                            </label>
+
+                                        </div>
+
+                                    </div>
+
+                                    <span asp-validation-for="Role"
+                                          class="text-danger small">
+                                    </span>
+
+                                </div>
+
+                                <!-- Blood Group -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label asp-for="BloodGroup"
+                                           class="form-label fw-medium">
+                                        Blood Group
+                                    </label>
+
+                                    <select asp-for="BloodGroup"
+                                            class="form-select rounded-3">
+
+                                        <option value="">Select Blood Group (Optional)</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+
+                                    </select>
+
+                                    <span asp-validation-for="BloodGroup"
+                                          class="text-danger small">
+                                    </span>
+
+                                </div>
+
+                                <!-- Last Donation Date -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label asp-for="LastDonate"
+                                           class="form-label fw-medium">
+                                        Last Donation Date
+                                    </label>
+
+                                    <input asp-for="LastDonate"
+                                           type="date"
+                                           class="form-control rounded-3" />
+
+                                    <span asp-validation-for="LastDonate"
+                                          class="text-danger small">
+                                    </span>
+
+                                </div>
+
+                                <!-- Is Available -->
+                                <div class="col-md-6 mb-3">
+
+                                    <label asp-for="IsAvailable"
+                                           class="form-label fw-medium">
+                                        Available for Donation?
+                                    </label>
+
+                                    <div class="d-flex gap-4 mt-2">
+
+                                        <div class="form-check">
+
+                                            <input class="form-check-input"
+                                                   type="radio"
+                                                   asp-for="IsAvailable"
+                                                   value="true"
+                                                   id="available" />
+
+                                            <label class="form-check-label"
+                                                   for="available">
+                                                Yes
+                                            </label>
+
+                                        </div>
+
+                                        <div class="form-check">
+
+                                            <input class="form-check-input"
+                                                   type="radio"
+                                                   asp-for="IsAvailable"
+                                                   value="false"
+                                                   id="notAvailable" />
+
+                                            <label class="form-check-label"
+                                                   for="notAvailable">
+                                                No
+                                            </label>
+
+                                        </div>
+
+                                    </div>
+
+                                    <span asp-validation-for="IsAvailable"
+                                          class="text-danger small">
+                                    </span>
+
+                                </div>
+
+                                <!-- Location -->
+                                <div class="col-12 mb-3">
+
+                                    <label asp-for="Location"
+                                           class="form-label fw-medium">
+                                        Location
+                                    </label>
+
+                                    <textarea asp-for="Location"
+                                              class="form-control rounded-3"
+                                              rows="3"
+                                              placeholder="Enter your address or location (Optional)"></textarea>
+
+                                    <span asp-validation-for="Location"
+                                          class="text-danger small">
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit"
+                                    class="btn btn-danger w-100 rounded-3 py-2 fw-semibold">
+                                Create Account
+                            </button>
+
+                            
+
+                            <!-- Login Link -->
+                            <p class="text-center text-secondary mt-4 mb-0">
+
+                                Already have an account?
+
+                                <a asp-controller="Login"
+                                   asp-action="Login"
+                                   class="text-danger text-decoration-none fw-semibold">
+                                    Sign in
+                                </a>
+
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <partial name="_ValidationScriptsPartial" />
+
+   
+</body>
+</html>
+
