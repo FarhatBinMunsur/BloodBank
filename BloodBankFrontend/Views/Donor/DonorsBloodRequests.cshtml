@@ -1,0 +1,126 @@
+﻿@model List<ReadReceivedRequestViewModel>
+
+<h1 class="mb-4">Blood Requests for You</h1>
+
+@if (TempData["noData"]!=null)
+{
+    <div class="alert alert-info">
+        No blood requests have been received yet.
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @* Error. Cant Accept/Reject. *@
+
+        @TempData["Error"]
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Receiver Name</th>
+                    <th>Quantity (Bags)</th>
+                    <th>Hospital</th>
+                    <th>Location</th>
+                    <th>Required Date</th>
+                    <th>Contact Number</th>
+                    <th>Additional Information</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var request in Model)
+                {
+                    <tr>
+                        
+                        <td>@request.ReceiverName</td>
+
+                        <td>@request.Quantity</td>
+
+                        <td>@request.HospitalName</td>
+
+                        <td>@request.HospitalLocation</td>
+
+                        <td>
+                            @request.RequiredDate.ToString("dd MMM yyyy")
+                        </td>
+
+                        <td>@request.ReceiverContactNumber</td>
+
+                        <td>
+                             @request.AdditionalInformation
+                        </td>
+
+                        
+                        @{
+                            if (request.Status == "Pending")
+                            {
+                                <td class="text-bg-warning">
+                                    Pending
+                                </td>
+                            }
+                            else if (request.Status == "Accepted")
+                            {
+                                <td class="text-bg-success">
+                                    Accepted
+                                </td>
+                            }
+                            else if (request.Status == "Rejected")
+                            {
+                                <td class="text-bg-danger">
+                                    Rejected
+                                </td>
+                            }
+                            else if (request.Status == "Cancelled")
+                            {
+                                <td class="text-bg-primary">
+                                    Cancelled
+                                </td>
+                            }
+                            @* else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            @request.Status
+                                        </span>
+                                    } *@
+                        }
+                        
+
+                        <td>
+                            @if (request.Status == "Pending")
+                            {
+                                <div class="d-flex align-items-center gap-2">
+                                    <a class="btn btn-success" asp-controller="Donor" asp-action="AcceptRequest" asp-route-id="@request.RequestId" asp-route-senderId="@request.DonorId" asp-route-ReceiverId="@request.ReceiverId">
+                                        Accept
+                                    </a>
+
+                                    <a class="btn btn-danger" asp-controller="Donor" asp-action="RejectRequest" asp-route-id="@request.RequestId">
+                                        Reject
+                                    </a>
+
+                                </div>
+                                   
+                                
+                            }
+                            else
+                            {
+                                <span class="text-muted">
+                                    No Action
+                                </span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+}

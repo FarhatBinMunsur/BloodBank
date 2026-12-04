@@ -17,10 +17,11 @@ namespace BloodBankBackend.Models
         public Guid DonorId { get; set; }
 
         [Required]
+        [Range(1,3)]
         public string BloodGroup { get; set; }
 
         [Required]
-        public int Quantity { get; set; }
+        public int Quantity { get; set; } = 1;
 
         [Required]
         public string HospitalName { get; set; }

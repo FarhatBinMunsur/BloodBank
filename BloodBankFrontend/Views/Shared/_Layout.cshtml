@@ -63,9 +63,9 @@
         var role = Context.Session.GetString("Role");
     }
 
-    <div class="row g-0">
-        <div class="col-2 vh-100 bg-danger" >
-            <div class="sidebar">
+    <div class="row g-0 align-items-stretch">
+        <div class="col-2 bg-danger" >
+            <div class="sidebar-fixed min-vh-100">
 
                 @if (role == "Admin")
                 {
@@ -84,7 +84,7 @@
             </div>
         </div>
 
-        <div class="col-10 vh-100  p-4">
+        <div class="col-10 main-content p-4">
             <div class="container">
                 <main role="main" class="pb-3">
                     @RenderBody()

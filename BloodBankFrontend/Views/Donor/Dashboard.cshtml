@@ -2,7 +2,17 @@
 
 <h1>Donor Dashboard</h1>
 
-<h4>UserName: @ViewBag.userName</h4>
+<h2>Hello @ViewBag.userName</h2>
 <h4>Email: @ViewBag.email</h4>
 <h4>ID: @ViewBag.Id</h4>
 
+<div class="border border-3 p-4 m-4 border-warning ">
+    Are you ready to donate blood?
+    <br />
+    <form asp-action="SetIsReady" asp-controller="Donor">
+        <input type="radio" name="isReady" value="true" class="form-check-input" /> Ready
+        <input type="radio" name="isReady" value="false" class="form-check-input" /> Not Ready
+        <br />
+        <input type="submit" class="btn btn-info mt-3" value="Save">
+    </form>
+</div>

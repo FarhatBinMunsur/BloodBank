@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BloodBankFrontend.Controllers
 {
-    public class ReceiverController: Controller
+    public class ReceiverController : Controller
     {
 
         private readonly HttpClient client;
@@ -24,7 +24,7 @@ namespace BloodBankFrontend.Controllers
         {
             var url = "http://localhost:5138/api/Receiver/getdonors";
 
-            var response =await client .GetAsync(url);
+            var response = await client.GetAsync(url);
 
             if (!response.IsSuccessStatusCode)
             {
@@ -43,7 +43,7 @@ namespace BloodBankFrontend.Controllers
         {
             var url = $"http://localhost:5138/api/Receiver/GetDetailsOfDonor?id={id}";
 
-            var response = await client .GetAsync(url);
+            var response = await client.GetAsync(url);
 
             //var result = await response.Content.ReadAsStringAsync();
 
@@ -52,50 +52,102 @@ namespace BloodBankFrontend.Controllers
                 return RedirectToAction("FindDonors");
             }
 
-            var donor=await response.Content.ReadFromJsonAsync<UserViewModel>();
+            var donor = await response.Content.ReadFromJsonAsync<UserViewModel>();
 
-            return View(donor);
+            var model = new DonorDetailsViewModel
+            {
+                Donor = donor,
+                Request = new CreateBloodRequestViewModel
+                {
+                    DonorId = donor.Id,
+                    BloodGroup = donor.BloodGroup
+                }
+            };
+            return View(model);
         }
 
 
         [HttpPost]
-        public async Task<IActionResult> SendDonationRequest(CreateBloodRequestViewModel request)
+        public async Task<IActionResult> SendDonationRequest(DonorDetailsViewModel model)
         {
-            // Get receiver ID from Session,who is  looged in right now
-            var receiverId = HttpContext.Session.GetString("Id");
 
-            if (string.IsNullOrEmpty(receiverId))
+            if (!ModelState.IsValid) {
+
+                //var donor = await client.GetFromJsonAsync<UserViewModel>($"http://localhost:5138/api/Receiver/GetDetailsOfDonor?id={model.Request.DonorId}");
+                ////return View("DonorDetails", donor);
+
+                //model.Donor = donor;
+
+                //return View("DonorDetails", model);
+
+
+                //TEMPORA
+
+                var errors = ModelState
+      .Where(x => x.Value.Errors.Count > 0)
+      .Select(x => new
+      {
+          Field = x.Key,
+          Errors = x.Value.Errors.Select(e => e.ErrorMessage)
+      })
+      .ToList();
+
+                var donor = await client.GetFromJsonAsync<UserViewModel>(
+                    $"http://localhost:5138/api/Receiver/GetDetailsOfDonor?id={model.Request.DonorId}");
+
+                model.Donor = donor;
+
+                ViewBag.Errors = errors;
+
+                return View("DonorDetails", model);
+
+            }
+
+
+            // Get receiver ID from Session,who is  looged in right now
+            var receiverIdString = HttpContext.Session.GetString("Id");
+
+            if (string.IsNullOrEmpty(receiverIdString))
             {
                 return RedirectToAction("Login", "Login");
             }
 
+            var receiverId = Guid.Parse(receiverIdString);
+
             var data = new
             {
-                ReceiverId = Guid.Parse(receiverId),
-                DonorId = request.DonorId,
-                BloodGroup = request.BloodGroup,
-                Quantity = request.Quantity,
-                HospitalName = request.HospitalName,
-                HospitalLocation = request.HospitalLocation,
-                RequiredDate = request.RequiredDate,
-                ContactNumber = request.ContactNumber,
-                AdditionalInformation = request.AdditionalInformation
+                ReceiverId = receiverId,
+                DonorId = model.Request.DonorId,
+                BloodGroup = model.Request.BloodGroup,
+                Quantity = model.Request.Quantity,
+                HospitalName = model.Request.HospitalName,
+                HospitalLocation = model.Request.HospitalLocation,
+                RequiredDate = model.Request.RequiredDate,
+                ContactNumber = model.Request.ContactNumber,
+                AdditionalInformation = model.Request.AdditionalInformation
             };
 
             var url = "http://localhost:5138/api/BloodRequests/CreateRequest";
 
             var response = await client.PostAsJsonAsync(url, data);
 
-            if (response.IsSuccessStatusCode)
+            if (!response.IsSuccessStatusCode)
             {
-                TempData["Success"] = "Blood request sent successfully!";
+                var error = await response.Content.ReadAsStringAsync();
 
-                return RedirectToAction("MyRequests");
+                return Content("Status: " + response.StatusCode + " Error: " + error);
             }
 
-            var error = await response.Content.ReadAsStringAsync();
+            //var error = await response.Content.ReadAsStringAsync();
 
-            return Content(error);
+            //return Content(error);
+
+            var requestId = await response.Content.ReadFromJsonAsync<Guid>();
+
+            var donorId = model.Request.DonorId;
+
+            this.SendNotification(requestId,receiverId,donorId);
+            return RedirectToAction("MyRequests");
         }
 
         [HttpGet]
@@ -111,7 +163,7 @@ namespace BloodBankFrontend.Controllers
                 TempData["noData"] = "No request found";
             }
 
-            var myrequests=await response.Content.ReadFromJsonAsync<List<ReadBloodRequestViewModel>>();
+            var myrequests = await response.Content.ReadFromJsonAsync<List<ReadBloodRequestViewModel>>();
 
             return View(myrequests);
 
@@ -123,15 +175,59 @@ namespace BloodBankFrontend.Controllers
 
             var url = $"http://localhost:5138/api/BloodRequests/CancelRequest?id={id}";
 
-            var response =await client.GetAsync(url);
+            var response = await client.GetAsync(url);
 
             if (response.IsSuccessStatusCode)
             {
-                TempData["Deleted"]="Deleted Successfully";
+                TempData["Deleted"] = "Deleted Successfully";
             }
 
 
             return RedirectToAction("MyRequests");
+
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Notifications()
+        {
+            var id = HttpContext.Session.GetString("Id");
+            var url = $"http://localhost:5138/api/Notification/ReadNotification?id={id}";
+
+            var response = await client.GetAsync(url);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                //return Content("API request failed: " + response.StatusCode);
+
+                TempData["noData"] = "nodata";
+                return View(new List<NotificationViewModel>());
+            }
+
+            var notifications = await response.Content.ReadFromJsonAsync<List<NotificationViewModel>>();
+
+
+            if (notifications == null)
+            {
+                return Content("null");
+            }
+
+            //return Content("Notification count: " + notifications.Count);
+
+            return View(notifications);
+        }
+
+        public async Task SendNotification(Guid reqId, Guid senderId, Guid receiverId)
+        {
+            var notificationUrl = $"http://localhost:5138/api/Notification/CreateNotification?Reqid={reqId}&SenderId={senderId}&ReceiverId={receiverId}";
+
+            var nresponse = await client.PostAsync(notificationUrl, null);
+
+            if (!nresponse.IsSuccessStatusCode)
+            {
+                TempData["Error"] = "notification could not be created.";
+
+            }
 
         }
 

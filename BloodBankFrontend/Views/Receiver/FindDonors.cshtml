@@ -18,9 +18,9 @@
 }
 
 
-<table class="table table-primary">
+<table class="table table-bordered">
     <thead>
-        <tr class="table table-warning">
+        <tr class="table table-dark ">
             
             <th>Username</th>
             <th>Email</th>
@@ -53,17 +53,31 @@
                     {
                         var timespan = (DateTime.Now - user.LastDonate);
 
-                        if (timespan.Value.TotalDays > 120) isready = "Ready";
+                        if (timespan.Value.TotalDays > 120 && user.IsAvailable==true) isready = "Ready";
                         else isready = "Not Ready";
                     }
 
                 }
 
                 <td class="@(isready == "Ready" ? "text-bg-success" : "text-bg-danger")">@isready</td>
-                <td>
-                    @* <a class="btn btn-warning" asp-action="Edit" asp-controller="user" asp-route-id="@user.Id">Edit</a> *@
-                    <a class="btn btn-danger" asp-controller="Receiver" asp-action="DonorDetails" asp-route-id="@user.Id" asp-route-page="">Details & Request</a>
-                </td>
+                
+                
+                @if (isready == "Ready")
+                {
+                    <td>
+                        @* <a class="btn btn-warning" asp-action="Edit" asp-controller="user" asp-route-id="@user.Id">Edit</a> *@
+                        <a class="btn btn-outline-primary fw-semibold" asp-controller="Receiver" asp-action="DonorDetails" asp-route-id="@user.Id" asp-route-page="">Details & Request</a>
+                    </td>
+                }
+
+                @if (isready == "Not Ready")
+                {
+                    <td>
+                        @* <a class="btn btn-warning" asp-action="Edit" asp-controller="user" asp-route-id="@user.Id">Edit</a> *@
+                        <a class="disabled btn btn-outline-primary fw-semibold" asp-controller="Receiver" asp-action="DonorDetails" asp-route-id="@user.Id" asp-route-page="">Details & Request</a>
+                    </td>
+                }
+                
 
             </tr>
         }

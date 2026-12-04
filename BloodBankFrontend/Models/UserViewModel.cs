@@ -10,6 +10,10 @@
         public string Location {  get; set; }
         public string? BloodGroup { get; set; }
 
+        public bool? IsAvailable {  get; set; }     //for donor
+
+        public string PhoneNumber { get; set; }     //using in donordetails of recevier end
+
         public DateTime? LastDonate { get; set; } = DateTime.MinValue;
     }
 }

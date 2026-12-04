@@ -73,11 +73,13 @@ namespace BloodBankBackend.Controllers
 
             context.SaveChanges();
 
-            return Ok(new
-            {
-                message = "Blood request sent successfully.",
-                requestId = bloodRequest.Id
-            });
+            //return Ok(new
+            //{
+            //    message = "Blood request sent successfully.",
+            //    requestId = bloodRequest.Id
+            //});
+
+            return Ok(bloodRequest.Id);
         }
 
         [HttpGet("CancelRequest")]

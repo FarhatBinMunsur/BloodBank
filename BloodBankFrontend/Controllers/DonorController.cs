@@ -1,15 +1,26 @@
 ﻿using BloodBankFrontend.Models;
 using Microsoft.AspNetCore.Mvc;
+using static System.Net.WebRequestMethods;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BloodBankFrontend.Controllers
 {
     public class DonorController : Controller
     {
+        private readonly HttpClient client;
+
+        public DonorController(IHttpClientFactory factory)
+        {
+            client = factory.CreateClient();
+
+        }
+
         public IActionResult Index()
         {
             return View();
         }
 
+        [HttpGet]
         public IActionResult Dashboard()
         {
             ViewBag.Id= HttpContext.Session.GetString("Id");
@@ -19,6 +30,127 @@ namespace BloodBankFrontend.Controllers
 
 
             return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> DonorsBloodRequests()
+        {
+            var donorID = HttpContext.Session.GetString("Id");
+
+            var url = $"http://localhost:5138/api/Donor/ReceivedRequsts?id={donorID}";
+
+            var response= await client.GetAsync(url);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                TempData["noData"]="No Requests";
+            }
+
+            var result= await response.Content.ReadFromJsonAsync<List<ReadReceivedRequestViewModel>>();
+
+
+            return View(result);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> AcceptRequest(Guid id,Guid senderId,Guid ReceiverId)
+        {
+            var url = $"http://localhost:5138/api/Donor/AcceptRequest?id={id}";
+
+            
+
+            var response=await client.PutAsync(url,null);
+
+            if (!response.IsSuccessStatusCode) {
+                TempData["Error"] = "Cant Accept";
+            }
+
+
+
+            var notificationUrl = $"http://localhost:5138/api/Notification/CreateNotification?Reqid={id}&SenderId={senderId}&ReceiverId={ReceiverId}";
+
+            var nresponse = await client.PostAsync(notificationUrl,null);
+
+            if (!nresponse.IsSuccessStatusCode)
+            {
+                TempData["Error"] = "notification could not be created.";
+
+            }
+
+
+            return RedirectToAction("DonorsBloodRequests");
+
+
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> RejectRequest(Guid id)
+        {
+            var url = $"http://localhost:5138/api/Donor/RejectRequest?id={id}";
+
+            var response = await client.PutAsync(url,null);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                //TempData["Error"] = "Cant Accept";
+                var error = await response.Content.ReadAsStringAsync();
+                TempData["Error"] = $"Error: {response.StatusCode} - {error}";
+
+            }
+
+            return RedirectToAction("DonorsBloodRequests");
+
+
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SetIsReady(bool isReady)
+        {
+            var id = HttpContext.Session.GetString("Id");
+
+            var url = $"http://localhost:5138/api/Donor/SetIsReady?id={id}&isReady={isReady}";
+
+            var response = await client.PutAsync(url, null);
+
+            if (response.IsSuccessStatusCode)
+            {
+                TempData["Success"] = "Availability Updated";
+            }
+            else
+            {
+                TempData["Error"] = "Update Failed";
+            }
+
+            return RedirectToAction("Dashboard");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Notifications()
+        {
+            var id = HttpContext.Session.GetString("Id");
+            var url = $"http://localhost:5138/api/Notification/ReadNotification?id={id}";
+
+            var response = await client.GetAsync(url);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                //return Content("API request failed: " + response.StatusCode);
+
+                TempData["noData"] = "nodata";
+                return View(new List<NotificationViewModel>());
+            }
+
+            var notifications = await response.Content.ReadFromJsonAsync<List<NotificationViewModel>>();
+
+
+            if (notifications == null)
+            {
+                return Content("Deserialization returned null");
+            }
+
+            //return Content("Notification count: " + notifications.Count);
+
+            return View(notifications);
         }
     }
 }

@@ -1,83 +1,101 @@
-﻿@model UserViewModel
-
+﻿@model DonorDetailsViewModel
+@if (ViewBag.Errors != null)
+{
+    foreach (var error in ViewBag.Errors)
+    {
+        <p class="text-danger">
+            @error.Field : @string.Join(", ", error.Errors)
+        </p>
+    }
+}
 <div class="row">
 
     <div class="col-6">
         <h1>Donor Details</h1>
 
-        <table class="table">
+        <table class="table table-bordered">
 
             <tr>
                 <th>Donor Name</th>
-                <td>@Model.UserName</td>
+                <td>@Model.Donor.UserName</td>
             </tr>
 
             <tr>
                 <th>Email</th>
-                <td>@Model.Email</td>
+                <td>@Model.Donor.Email</td>
+            </tr>
+
+            <tr>
+                <th>Donors Phone number</th>
+                <td>@Model.Donor.PhoneNumber</td>
             </tr>
 
             <tr>
                 <th>Donor BloodGroup</th>
-                <td>@Model.BloodGroup</td>
+                <td>@Model.Donor.BloodGroup</td>
             </tr>
-
-            <tr>
+            
+            <tr >
                 <th>Donor Location</th>
-                <td>@Model.Location</td>
+                <td>@Model.Donor.Location</td>
             </tr>
 
             <tr>
                 <th>Donor Last Donated at</th>
-                <td>@Model.LastDonate</td>
+                <td>@Model.Donor.LastDonate</td>
             </tr>
 
-            <tr>
-                <th>Donor Name</th>
-                <td>@Model.UserName</td>
-            </tr>
+            
         </table>
     </div>
 
-    <div class="col-6">
-        <h1 class="text-center">Request Donation</h2>
+    <div class="col-6 ps-5">
+        <h1 class="text-center mb-3">Request Donation</h2>
 
             <form asp-action="SendDonationRequest" asp-controller="Receiver" method="post" >
 
-                <input type="hidden" asp-for="BloodGroup" value="@Model.BloodGroup"/>
-                <input type="hidden" value="@Model.Id" name="DonorId" />
+                <input type="hidden" asp-for="Request.BloodGroup" />
+                <input type="hidden" asp-for="Request.DonorId"/>
+
             <div class="mb-3">
                 <label class="form-label">Blood Quantity (Bags)</label>
-                <input type="number" class="form-control" min="1" max="3"/>
+                <input asp-for="Request.Quantity" type="number" class="form-control" min="1" max="3"/>
+                    <span asp-validation-for="Request.Quantity" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Hospital Name</label>
-                    <input type="text" name="HospitalName" class="form-control" />
+                    <input type="text" asp-for="Request.HospitalName" class="form-control"/>
+                    <span asp-validation-for="Request.HospitalName" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Hospital Location</label>
-                    <input type="text" class="form-control" name="HospitalLocation" />
+                    <input type="text" class="form-control" asp-for="Request.HospitalLocation" />
+                    <span asp-validation-for="Request.HospitalLocation" class="text-danger"></span>
+
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Required Date</label>
-                    <input type="date" class="form-control" name="RequiredDate" />
+                    <input type="date" class="form-control" asp-for="Request.RequiredDate" />
+                    <span asp-validation-for="Request.RequiredDate" class="text-danger"></span>
+
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Contact Number</label>
-                    <input type="tel" class="form-control" name="ContactNumber" />
-            </div>
+                    <input type="tel" class="form-control" asp-for="Request.ContactNumber" />
+                    <span asp-validation-for="Request.ContactNumber" class="text-danger"></span>
+
+             </div>
 
                 <div class="mb-3">
-                    <label>Additional Information (Optional)</label>
-                    <textarea name="AdditionalInformation"
-                    class="form-control"
-                    rows="3"
-                    placeholder="Enter any additional details...">
+                    <label>Additional Information</label>
+                    <textarea asp-for="Request.AdditionalInformation" class="form-control">
+
                     </textarea>
+                    
                 </div>
 
             <button type="submit" class="btn btn-danger">

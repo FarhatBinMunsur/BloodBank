@@ -47,6 +47,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9ub3JcRGFzaGJvYXJkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Donor/DonorsBloodRequests.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9ub3JcRG9ub3JzQmxvb2RSZXF1ZXN0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Donor/Notifications.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9ub3JcTm90aWZpY2F0aW9ucy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -73,6 +81,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Receiver/MyRequests.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVjZWl2ZXJcTXlSZXF1ZXN0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Receiver/Notifications.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVjZWl2ZXJcTm90aWZpY2F0aW9ucy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Shared/Error.cshtml]

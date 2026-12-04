@@ -494,3 +494,4 @@ D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBan
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\BloodBankBackend.pdb
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\BloodBankBackend.genruntimeconfig.cache
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\ref\BloodBankBackend.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\BloodBankBackend.sourcelink.json

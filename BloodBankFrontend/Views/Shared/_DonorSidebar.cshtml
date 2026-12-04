@@ -1,27 +1,34 @@
 ﻿<div class="d-flex flex-column gap-2 p-3 bg-danger bg-opacity-100 h-100">
 
-    <h5 class="text-center mb-3">User Panel</h5>
+    <h5 class="text-center mb-3">Donor Panel</h5>
 
-    <a asp-controller="Receiver"
+    <a asp-controller="Donor"
        asp-action="Dashboard"
        class="btn btn-outline-light text-center">
         Dashboard
     </a>
 
-    <a asp-controller="Receiver"
-       asp-action="FindDonors"
+    <a asp-controller="Donor"
+       asp-action="DonorsBloodRequests"
        class="btn btn-outline-light text-center">
         <i class="bi bi-search me-2"></i>
-        Find Donor
+        Blood Requests
     </a>
 
-    <a asp-controller="Receiver"
+    <a asp-controller="Donor"
        asp-action="DonationHistory"
        class="btn btn-outline-light text-center">
         <i class="bi bi-clock-history me-2"></i>
         Donation History
     </a>
 
+    <a asp-controller="Donor"
+       asp-action="Notifications"
+       class="btn btn-outline-light text-center">
+        <i class="bi bi-clock-history me-2"></i>
+        Notification
+    </a>
+    
     <a asp-controller="Account"
        asp-action="Profile"
        class="btn btn-outline-light text-center">

@@ -31,7 +31,8 @@ namespace BloodBankBackend.Controllers
                         Id=Tuser.Id,
                         UserName=Tuser.UserName,
                         Email = Tuser.Email,
-                        Role = Tuser.Role
+                        Role = Tuser.Role,
+                        BloodGroup=Tuser.BloodGroup
                     }
                 );
         }
