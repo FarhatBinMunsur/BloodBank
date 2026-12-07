@@ -7,8 +7,7 @@ namespace BloodBankBackend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class BloodRequestsController(AppDbContext context)
-        : ControllerBase
+    public class BloodRequestsController(AppDbContext context) : ControllerBase
     {
 
         [HttpGet("getAllRequest")]

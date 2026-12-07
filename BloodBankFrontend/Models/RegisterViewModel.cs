@@ -32,11 +32,13 @@ namespace BloodBankFrontend.Models
         [Required]
         public string Role { get; set; } = string.Empty;
 
+        
         public string? BloodGroup { get; set; }
 
         public DateTime? LastDonate { get; set; }
 
-        public string? Location { get; set; }
+        [Required]
+        public string Location { get; set; }
 
         public bool IsAvailable { get; set; } = false;
     }

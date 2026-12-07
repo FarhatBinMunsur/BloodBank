@@ -41,7 +41,7 @@ else
                 {
                     <tr>
                         
-                        <td>@request.ReceiverName</td>
+                        <td>@request.UserName</td>
 
                         <td>@request.Quantity</td>
 
@@ -53,7 +53,7 @@ else
                             @request.RequiredDate.ToString("dd MMM yyyy")
                         </td>
 
-                        <td>@request.ReceiverContactNumber</td>
+                        <td>@request.PhoneNumber</td>
 
                         <td>
                              @request.AdditionalInformation
@@ -98,11 +98,11 @@ else
                             @if (request.Status == "Pending")
                             {
                                 <div class="d-flex align-items-center gap-2">
-                                    <a class="btn btn-success" asp-controller="Donor" asp-action="AcceptRequest" asp-route-id="@request.RequestId" asp-route-senderId="@request.DonorId" asp-route-ReceiverId="@request.ReceiverId">
+                                    <a class="btn btn-success" asp-controller="Donor" asp-action="AcceptRequest" asp-route-id="@request.Id" asp-route-senderId="@request.DonorId" asp-route-ReceiverId="@request.ReceiverId">
                                         Accept
                                     </a>
 
-                                    <a class="btn btn-danger" asp-controller="Donor" asp-action="RejectRequest" asp-route-id="@request.RequestId">
+                                    <a class="btn btn-danger" asp-controller="Donor" asp-action="RejectRequest" asp-route-id="@request.Id" asp-route-senderId="@request.DonorId" asp-route-ReceiverId="@request.ReceiverId">
                                         Reject
                                     </a>
 

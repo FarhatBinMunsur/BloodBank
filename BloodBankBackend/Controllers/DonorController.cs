@@ -1,4 +1,5 @@
-﻿using BloodBankBackend.EF;
+﻿using AutoMapper;
+using BloodBankBackend.EF;
 using BloodBankBackend.Models.Dto;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +10,7 @@ namespace BloodBankBackend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class DonorController(AppDbContext context) : ControllerBase
+    public class DonorController(AppDbContext context,IMapper mapper) : ControllerBase
     {
 
         [HttpGet("ReceivedRequsts")]
@@ -17,30 +18,31 @@ namespace BloodBankBackend.Controllers
         {
             var requests = context.BloodRequests.Include(d=>d.Receiver).Where(d=>d.DonorId==id).ToList();
 
+           
             if (requests == null)
             {
                 return NotFound();
             }
 
-            List<ReadReceivedRequestDto> reqlist= new List<ReadReceivedRequestDto>();
+            var reqlist= mapper.Map<List<ReadReceivedRequestDto>>(requests);
 
-            foreach (var request in requests) {
-                reqlist.Add(new ReadReceivedRequestDto
-                {
-                    RequestId = request.Id,
-                    ReceiverId=request.ReceiverId,
-                    DonorId=request.DonorId,
-                    ReceiverName=request.Receiver.UserName,
-                    //BloodGroup=request.BloodGroup,
-                    Quantity=request.Quantity,
-                    HospitalName=request.HospitalName,
-                    HospitalLocation=request.HospitalLocation,
-                    RequiredDate=request.RequiredDate,
-                    ReceiverContactNumber=request.Receiver.PhoneNumber,
-                    AdditionalInformation=request.AdditionalInformation,
-                    Status=request.Status,
-                });
-            }
+            //foreach (var request in requests) {
+            //    reqlist.Add(new ReadReceivedRequestDto
+            //    {
+            //        RequestId = request.Id,
+            //        ReceiverId=request.ReceiverId,
+            //        DonorId=request.DonorId,
+            //        ReceiverName=request.Receiver.UserName,
+            //        //BloodGroup=request.BloodGroup,
+            //        Quantity=request.Quantity,
+            //        HospitalName=request.HospitalName,
+            //        HospitalLocation=request.HospitalLocation,
+            //        RequiredDate=request.RequiredDate,
+            //        ReceiverContactNumber=request.Receiver.PhoneNumber,
+            //        AdditionalInformation=request.AdditionalInformation,
+            //        Status=request.Status,
+            //    });
+            //}
 
             return Ok(reqlist);
         }

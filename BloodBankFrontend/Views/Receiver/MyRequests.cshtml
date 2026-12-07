@@ -15,23 +15,18 @@
         </div>
 
         <span class="badge bg-danger fs-6 p-4">
-            Total Requests: @Model.Count
+            Total Requests: @Model?.Count
         </span>
     </div>
 
-    @if (TempData["noData"] != null)
+    @if (ViewData["error"] != null)
     {
         <div class="alert alert-danger">
-            @TempData["noData"]
+            @ViewData["error"]
         </div>
     }
 
-    @if (TempData["Deleted"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["Deleted"]
-        </div>
-    }
+    
 
     </div>
                 <table class="table table-striped" >

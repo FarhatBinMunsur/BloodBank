@@ -1,7 +1,7 @@
 ﻿@model List<UserViewModel>
 
 <div class="row">
-    <h1 class="text-capitalize fw-bold mb-4 col-10">User Operations</h1>
+    <h1 class="text-capitalize fw-bold mb-4 col-10">Find Donors</h1>
 
     @* <a class="col-2 btn btn-success mb-4 justify-content-end" asp-action="Createuser" asp-controller="user">Create user</a> *@
 
@@ -17,8 +17,27 @@
     </div>
 }
 
+<form method="post" asp-action="FilterBg" asp-controller="Receiver" class="d-flex gap-3 align-items-center">
 
-<table class="table table-bordered">
+    <label class="text-nowrap text-danger fw-bold mb-0">Filter Blood Group:</label>
+    
+    <select name="BgValue" class="form-control border border-danger border-2" >
+        <option value="O+">O+</option>
+        <option value="A+">A+</option>
+        <option value="B+">B+</option>
+        <option value="AB+">AB+</option>
+        <option value="O-">O-</option>
+        <option value="A-">A-</option>
+        <option value="B-">B-</option>
+        <option value="AB-">AB-</option>
+    </select>
+
+    <input type="submit" value="Search" class="btn btn-primary"/>
+
+</form>
+
+
+<table class="table table-bordered mt-4">
     <thead>
         <tr class="table table-dark ">
             
@@ -42,7 +61,7 @@
                 <td>@user.Location</td>
                 <td>@user.BloodGroup</td>
                 
-                <td>@user.LastDonate</td>
+                <td>@user.LastDonate?.ToString("dd-MM-yyyy")</td>
 
                 
                 @{

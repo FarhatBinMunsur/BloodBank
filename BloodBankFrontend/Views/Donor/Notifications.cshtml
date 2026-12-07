@@ -60,8 +60,9 @@
                     {
                         <div class="mt-3">
                             <a asp-controller="Notification"
-                               asp-action="MarkAsRead"
+                               asp-action="setRead"
                                asp-route-id="@item.Id"
+                               asp-route-utype="Donor"
                                class="btn btn-sm btn-outline-primary">
                                 Mark as Read
                             </a>

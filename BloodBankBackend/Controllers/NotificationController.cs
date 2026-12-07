@@ -25,12 +25,13 @@ namespace BloodBankBackend.Controllers
 
             var username = myName.UserName;
             var role=myName.Role;
+            var status=requestcheck.Status;
 
             string msg,title;
             
             if (role == "Donor") {
-                msg = $"Your blood request has been accepted by {username}";
-                title = "Request Update";
+                msg = $"Your blood request has been {status} by {username}";
+                title = $"Request {status}";
             }
             else {
                 msg = $"{username} sent a BloodRequest for {requestcheck.Quantity} Bag blood";
@@ -45,7 +46,7 @@ namespace BloodBankBackend.Controllers
                 BloodRequestId = Reqid,
                 Title = title,
                 Message = msg,
-                Type = "Accepted",
+                Type = $"{status}",
                 IsRead = false,
                 CreatedAt = DateTime.Now
             };
@@ -62,9 +63,9 @@ namespace BloodBankBackend.Controllers
         [HttpGet("ReadNotification")]
         public IActionResult GetNotification(Guid id) {
             
-            var notification = context.Notifications.Include(u=>u.Sender).Where(u=>u.ReceiverId==id).ToList();
+            var notification = context.Notifications.Include(u=>u.Sender).Where(u=>u.ReceiverId==id).OrderByDescending(n=>n.CreatedAt).ToList();
 
-            if (notification == null) {
+            if (!notification.Any()) {
                 return NotFound();
             }
 
@@ -90,6 +91,21 @@ namespace BloodBankBackend.Controllers
             //}
 
             return Ok(notification);
+        }
+
+        [HttpPatch("setRead")]
+        public IActionResult setRead(Guid id)
+        {
+            var notification = context.Notifications.Find(id);
+
+            if (notification == null) {
+                return NotFound();
+            }
+
+            notification.IsRead = true;
+            context.SaveChanges();
+
+            return Ok("Read");
         }
     }
 }

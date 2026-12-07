@@ -2,9 +2,9 @@
 {
     public class ReadReceivedRequestDto
     {
-        public Guid RequestId { get; set; }
+        public Guid Id { get; set; }
 
-        public string ReceiverName { get; set; }
+        public string UserName { get; set; }        //ReceiverName **automapping korar jnno ,We used UserName here
 
         public Guid ReceiverId { get; set; }
 
@@ -20,7 +20,7 @@
 
         public DateTime RequiredDate { get; set; }
 
-        public string ReceiverContactNumber { get; set; }
+        public string PhoneNumber { get; set; }
 
         public string Status { get; set; }
 

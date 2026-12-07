@@ -1,4 +1,5 @@
-﻿using Azure.Core;
+﻿using AutoMapper;
+using Azure.Core;
 using BloodBankBackend.EF;
 using BloodBankBackend.Guard;
 using BloodBankBackend.Models.Dto;
@@ -12,7 +13,7 @@ namespace BloodBankBackend.Controllers
     [Route("api/[controller]")]
     [ApiController]
     //[SessionAuthorizer]
-    public class ReceiverController(AppDbContext context) : ControllerBase
+    public class ReceiverController(AppDbContext context, IMapper mapper) : ControllerBase
     {
 
         [HttpGet]
@@ -31,12 +32,13 @@ namespace BloodBankBackend.Controllers
         {
             var Donors = context.Users.Where(d=>d.Role=="Donor").ToList();
 
-            if (Donors == null)
+            if (Donors.Count==0)
             {
                 return NotFound("No Donors");
             }
 
-            return Ok(Donors);
+            var result = mapper.Map<List<GetDonorsDto>>(Donors);        //No mapping will show pass
+            return Ok(result);
         }
 
         [HttpGet("GetDetailsOfDonor")]
@@ -48,7 +50,12 @@ namespace BloodBankBackend.Controllers
                 return NotFound();
             }
 
-            return Ok(donor);
+            var result = mapper.Map<GetDonorsDto>(donor);
+
+            return Ok(result);
+
+            //return Ok(donor);
+
         }
 
         [HttpGet("MyRequest")]
@@ -58,34 +65,54 @@ namespace BloodBankBackend.Controllers
 
             var result = context.BloodRequests.Include(r => r.Donor).Where(r => r.ReceiverId == id).ToList();
 
-            if (result == null) { 
-                return NoContent();
+            if (result.Count==0) { 
+                return NotFound();
             }
 
-            List<ReadBloodRequestDto> myRequests=new List<ReadBloodRequestDto>();
+            var myRequests=mapper.Map<List<ReadBloodRequestDto>>(result);
 
-            foreach (var r in result) {
-                myRequests.Add(
-                        new ReadBloodRequestDto
-                        {
-                            RequestId=r.Id,
-                            DonorName=r.Donor.UserName,
-                            BloodGroup=r.BloodGroup,
-                            Quantity=r.Quantity,
-                            HospitalName=r.HospitalName,
-                            HospitalLocation=r.HospitalLocation,
-                            RequiredDate=r.RequiredDate,
-                            DonorContactNumber=r.Donor.PhoneNumber,
-                            AdditionalInformation=r.AdditionalInformation,
-                            Status=r.Status
+            //foreach (var r in result) {
+            //    myRequests.Add(
+            //            new ReadBloodRequestDto
+            //            {
+            //                RequestId=r.Id,
+            //                DonorName=r.Donor.UserName,
+            //                BloodGroup=r.BloodGroup,
+            //                Quantity=r.Quantity,
+            //                HospitalName=r.HospitalName,
+            //                HospitalLocation=r.HospitalLocation,
+            //                RequiredDate=r.RequiredDate,
+            //                DonorContactNumber=r.Donor.PhoneNumber,
+            //                AdditionalInformation=r.AdditionalInformation,
+            //                Status=r.Status
 
-                        }
-                );
-            }
+            //            }
+            //    );
+            //}
+
+
             return Ok(myRequests);
         }
 
-        
-        
+        [HttpGet("FilterBg")]
+        public IActionResult FilterBg(string BgValue)
+        {
+            var Donors = context.Users.Where(d => d.BloodGroup == BgValue).ToList();
+
+            if (Donors.Count == 0)
+            {
+                return NotFound("No Donors");
+            }
+
+            var result = mapper.Map<List<GetDonorsDto>>(Donors);
+
+            return Ok(result);
+
+            //return Ok(Donors);
+        }
+
+
+
+
     }
 }

@@ -1,5 +1,8 @@
 using BloodBankBackend.EF;
+using BloodBankBackend.Mappings;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using AutoMapper;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,7 +23,7 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
-var app = builder.Build();
+builder.Services.AddAutoMapper(cfg => { }, typeof(AppMapping).Assembly); var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

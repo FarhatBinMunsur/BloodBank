@@ -84,7 +84,7 @@ namespace BloodBankFrontend.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> RejectRequest(Guid id)
+        public async Task<IActionResult> RejectRequest(Guid id, Guid senderId, Guid ReceiverId)
         {
             var url = $"http://localhost:5138/api/Donor/RejectRequest?id={id}";
 
@@ -95,6 +95,16 @@ namespace BloodBankFrontend.Controllers
                 //TempData["Error"] = "Cant Accept";
                 var error = await response.Content.ReadAsStringAsync();
                 TempData["Error"] = $"Error: {response.StatusCode} - {error}";
+
+            }
+
+            var notificationUrl = $"http://localhost:5138/api/Notification/CreateNotification?Reqid={id}&SenderId={senderId}&ReceiverId={ReceiverId}";
+
+            var nresponse = await client.PostAsync(notificationUrl, null);
+
+            if (!nresponse.IsSuccessStatusCode)
+            {
+                TempData["Error"] = "notification could not be created.";
 
             }
 

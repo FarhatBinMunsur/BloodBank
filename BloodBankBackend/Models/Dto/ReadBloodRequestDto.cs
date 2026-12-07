@@ -2,7 +2,7 @@
 {
     public class ReadBloodRequestDto
     {
-        public Guid RequestId { get; set; }
+        public Guid Id { get; set; }
         public  string DonorName { get; set; }
         public string BloodGroup { get; set; }
 

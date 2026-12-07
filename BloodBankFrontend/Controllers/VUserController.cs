@@ -21,11 +21,16 @@ namespace BloodBankFrontend.Controllers
             return View();
         }
 
-        [HttpPost]
+        
         [HttpPost]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
             var url = "http://localhost:5138/api/User/Register";
+
+            if(model.Role=="Donor" && string.IsNullOrEmpty(model.BloodGroup))
+            {
+                ModelState.AddModelError("BloodGroup", "Bg Required for a donor.");
+            }
 
             if (!ModelState.IsValid)
             {

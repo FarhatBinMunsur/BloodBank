@@ -146,7 +146,7 @@ namespace BloodBankFrontend.Controllers
 
             var donorId = model.Request.DonorId;
 
-            this.SendNotification(requestId,receiverId,donorId);
+            this.SendNotification(requestId, receiverId, donorId);
             return RedirectToAction("MyRequests");
         }
 
@@ -160,7 +160,8 @@ namespace BloodBankFrontend.Controllers
             var response = await client.GetAsync(url);
 
             if (!response.IsSuccessStatusCode) {
-                TempData["noData"] = "No request found";
+                ViewData["error"] = "No request found";
+                return View(new List<ReadBloodRequestViewModel>());
             }
 
             var myrequests = await response.Content.ReadFromJsonAsync<List<ReadBloodRequestViewModel>>();
@@ -179,7 +180,7 @@ namespace BloodBankFrontend.Controllers
 
             if (response.IsSuccessStatusCode)
             {
-                TempData["Deleted"] = "Deleted Successfully";
+                ViewData["error"] = "Cancelled Successfully";
             }
 
 
@@ -229,6 +230,24 @@ namespace BloodBankFrontend.Controllers
 
             }
 
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> FilterBg(string BgValue)
+        {
+            var url = $"http://localhost:5138/api/Receiver/FilterBg?BgValue={Uri.EscapeDataString(BgValue)}";
+
+            var response = await client.GetAsync(url);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                TempData["NoDonor"] = "No Donors Found";
+                return View("FindDonors", new List<UserViewModel>());
+            }
+
+            var donors = await response.Content.ReadFromJsonAsync<List<UserViewModel>>();
+
+            return View("FindDonors", donors);
         }
 
     }

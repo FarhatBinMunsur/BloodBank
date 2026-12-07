@@ -52,8 +52,6 @@
 
                         <form asp-controller="VUser" asp-action="Register" method="post">
 
-                            @Html.AntiForgeryToken()
-
                             <div asp-validation-summary="ModelOnly"
                                  class="text-danger small mb-3">
                             </div>
@@ -309,7 +307,7 @@
                                     <textarea asp-for="Location"
                                               class="form-control rounded-3"
                                               rows="3"
-                                              placeholder="Enter your address or location (Optional)"></textarea>
+                                              placeholder="Enter your address or location"></textarea>
 
                                     <span asp-validation-for="Location"
                                           class="text-danger small">
