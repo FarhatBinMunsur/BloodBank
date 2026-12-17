@@ -1,17 +1,19 @@
 ﻿using BloodBankFrontend.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using static System.Net.WebRequestMethods;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BloodBankFrontend.Controllers
 {
+    [Authorize(Roles ="Donor")]
     public class DonorController : Controller
     {
         private readonly HttpClient client;
 
         public DonorController(IHttpClientFactory factory)
         {
-            client = factory.CreateClient();
+            client = factory.CreateClient("BloodBankApi");
 
         }
 
@@ -20,17 +22,17 @@ namespace BloodBankFrontend.Controllers
             return View();
         }
 
-        [HttpGet]
-        public IActionResult Dashboard()
-        {
-            ViewBag.Id= HttpContext.Session.GetString("Id");
-            ViewBag.userName = HttpContext.Session.GetString("UserName");
-            ViewBag.email = HttpContext.Session.GetString("Email");
-            ViewBag.bg= HttpContext.Session.GetString("BloodGroup");
+        //[HttpGet]
+        //public IActionResult Dashboard()
+        //{
+        //    ViewBag.Id= HttpContext.Session.GetString("Id");
+        //    ViewBag.userName = HttpContext.Session.GetString("UserName");
+        //    ViewBag.email = HttpContext.Session.GetString("Email");
+        //    ViewBag.bg= HttpContext.Session.GetString("BloodGroup");
 
 
-            return View();
-        }
+        //    return View();
+        //}
 
         [HttpGet]
         public async Task<IActionResult> DonorsBloodRequests()
@@ -57,12 +59,23 @@ namespace BloodBankFrontend.Controllers
         {
             var url = $"http://localhost:5138/api/Donor/AcceptRequest?id={id}";
 
-            
 
-            var response=await client.PutAsync(url,null);
 
-            if (!response.IsSuccessStatusCode) {
-                TempData["Error"] = "Cant Accept";
+            //var response=await client.PutAsync(url,null);
+
+            //if (!response.IsSuccessStatusCode) {
+            //    TempData["Error"] = "Cant Accept";
+            //}
+
+            var response = await client.PutAsync(url, null);
+
+            var message = await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                TempData["Error"] = $"Status: {response.StatusCode}, Message: {message}";
+
+                return RedirectToAction("DonorsBloodRequests");
             }
 
 
@@ -139,7 +152,6 @@ namespace BloodBankFrontend.Controllers
         {
             var id = HttpContext.Session.GetString("Id");
             var url = $"http://localhost:5138/api/Notification/ReadNotification?id={id}";
-
             var response = await client.GetAsync(url);
 
             if (!response.IsSuccessStatusCode)
@@ -160,7 +172,37 @@ namespace BloodBankFrontend.Controllers
 
             //return Content("Notification count: " + notifications.Count);
 
+            
+
             return View(notifications);
         }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Dashboard()
+        {
+            var id = HttpContext.Session.GetString("Id");
+
+            if (string.IsNullOrEmpty(id))
+            {
+                return RedirectToAction("Login", "Login");
+            }
+
+            var url = $"http://localhost:5138/api/Donor/Dashboard?id={id}";
+
+            var response = await client.GetAsync(url);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                TempData["Error"] = "Unable to load dashboard.";
+                return View();
+            }
+
+            var dashboard = await response.Content
+                .ReadFromJsonAsync<DonorDashboardViewModel>();
+
+            return View(dashboard);
+        }
+
     }
 }

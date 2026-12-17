@@ -27,9 +27,9 @@
 }
 
 
-<table class="table table-bordered table-info">
+<table class="table table-bordered ">
     <thead>
-        <tr class="table table-warning">
+        <tr class="table table-primary">
             <th>Id</th>
             <th>Username</th>
             <th>Email</th>
@@ -42,7 +42,7 @@
         </tr>
     </thead>
 
-    <tbody>
+    <tbody class="">
         @foreach (var user in Model)
         {
             <tr>
@@ -69,7 +69,9 @@
                     
                  }
 
-                <td class="@(isready == "Ready" ? "text-bg-success":"text-bg-danger")">@isready</td>
+                <td class="align-middle">
+                    <span class="@(isready == "Ready" && user.Role=="Donor"? "badge bg-success" : "badge bg-danger")">@isready</span>
+                </td>
                 <td>
                     @* <a class="btn btn-warning" asp-action="Edit" asp-controller="user" asp-route-id="@user.Id">Edit</a> *@
                     <a class="btn btn-danger" asp-controller="Admin" asp-action="Delete" asp-route-did="@user.Id" asp-route-page="ManageUser">Delete</a>

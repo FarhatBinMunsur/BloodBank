@@ -1,0 +1,16 @@
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\bin\Debug\net10.0\BloodBank.BLL.deps.json
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\bin\Debug\net10.0\BloodBank.BLL.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\bin\Debug\net10.0\BloodBank.BLL.pdb
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\bin\Debug\net10.0\BloodBank.DAL.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\bin\Debug\net10.0\BloodBank.DAL.pdb
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\BloodBank.BLL.csproj.AssemblyReference.cache
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\BloodBank.BLL.GeneratedMSBuildEditorConfig.editorconfig
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\BloodBank.BLL.AssemblyInfoInputs.cache
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\BloodBank.BLL.AssemblyInfo.cs
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\BloodBank.BLL.csproj.CoreCompileInputs.cache
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\BloodBank.BLL.sourcelink.json
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\BloodBan.D7036FF2.Up2Date
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\BloodBank.BLL.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\refint\BloodBank.BLL.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\BloodBank.BLL.pdb
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.BLL\obj\Debug\net10.0\ref\BloodBank.BLL.dll

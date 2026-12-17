@@ -1,50 +1,84 @@
-﻿using BloodBankBackend.EF;
-using Microsoft.AspNetCore.Http;
+﻿using BloodBank.BLL.DTOs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using BloodBankBackend.Models;
-using BloodBankBackend.Models.Dto;
-using AutoMapper;
-
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+using BloodBank.BLL.Services;
 
 namespace BloodBankBackend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class LoginController(AppDbContext context,IMapper mapper) : ControllerBase
+    public class LoginController : ControllerBase
     {
-        [HttpPost]
-        public IActionResult Login(LoginDto user)
+        private readonly IAuthenticationService _authService;
+        private readonly IConfiguration _configuration;
+
+        public LoginController(
+            IAuthenticationService authService,
+            IConfiguration configuration)
         {
-            var Tuser = context.Users.FirstOrDefault(u=>u.Email==user.Email && u.Password==user.Password);
-            
-            if (Tuser == null) {
-
-                
-                return BadRequest();
-            }
-
-
-            HttpContext.Session.SetString("Email", Tuser.Email);
-            HttpContext.Session.SetString("Role",Tuser.Role);
-
-            //return Ok(
-            //        new
-            //        {
-            //            Id=Tuser.Id,
-            //            UserName=Tuser.UserName,
-            //            Email = Tuser.Email,
-            //            Role = Tuser.Role,
-            //            BloodGroup=Tuser.BloodGroup
-            //        }
-            //    );
-
-            var response = mapper.Map<LoginResponseDto>(Tuser);
-
-            return Ok(response);
+            _authService = authService;
+            _configuration = configuration;
         }
 
-       
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IActionResult> Login(LoginDto user)
+        {
+            var authUser = await _authService.LoginAsync(
+                user.Email,
+                user.Password
+            );
 
+            if (authUser == null)
+            {
+                return Unauthorized("Invalid Email or Password");
+            }
 
+            var jwtSettings = _configuration.GetSection("Jwt");
+
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, authUser.Id.ToString()),
+                new Claim(ClaimTypes.Name, authUser.UserName),
+                new Claim(ClaimTypes.Email, authUser.Email),
+                new Claim(ClaimTypes.Role, authUser.Role)
+            };
+
+            var key = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(jwtSettings["Key"]!)
+            );
+
+            var credentials = new SigningCredentials(
+                key,
+                SecurityAlgorithms.HmacSha256
+            );
+
+            var token = new JwtSecurityToken(
+                issuer: jwtSettings["Issuer"],
+                audience: jwtSettings["Audience"],
+                claims: claims,
+                expires: DateTime.UtcNow.AddMinutes(
+                    Convert.ToDouble(jwtSettings["ExpiryMinutes"])
+                ),
+                signingCredentials: credentials
+            );
+
+            var jwtToken = new JwtSecurityTokenHandler()
+                .WriteToken(token);
+
+            return Ok(new
+            {
+                Token = jwtToken,
+                Id = authUser.Id,
+                UserName = authUser.UserName,
+                Email = authUser.Email,
+                Role = authUser.Role,
+                BloodGroup = authUser.BloodGroup
+            });
+        }
     }
 }

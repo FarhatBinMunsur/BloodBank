@@ -1,11 +1,11 @@
 ﻿using BloodBankFrontend.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Reflection.Metadata.Ecma335;
-using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
+
 
 namespace BloodBankFrontend.Controllers
 {
+    [Authorize(Roles ="Admin")]
     public class AdminController : Controller
     {
 
@@ -13,8 +13,7 @@ namespace BloodBankFrontend.Controllers
 
         public AdminController(IHttpClientFactory factory)
         {
-            client = factory.CreateClient();
-
+            client = factory.CreateClient("BloodBankApi");
         }
 
         public IActionResult DashBoard()
@@ -157,6 +156,33 @@ namespace BloodBankFrontend.Controllers
 
         }
 
-        
+        [HttpGet]
+        public async Task<IActionResult> Dashboard()
+        {
+            var userId = HttpContext.Session.GetString("Id");
+
+            if (!Guid.TryParse(userId, out Guid id))
+            {
+                return RedirectToAction("Index", "Login");
+            }
+
+            var response = await client.GetAsync($"http://localhost:5138/api/Admin/Dashboard?id={id}");
+
+            if (!response.IsSuccessStatusCode)
+            {
+                return RedirectToAction("Index", "Login");
+            }
+
+            var data = await response.Content.ReadFromJsonAsync<AdminDashboardViewModel>();
+
+            if (data == null)
+            {
+                return View("Error");
+            }
+
+            return View(data);
+        }
+
+
     }
 }

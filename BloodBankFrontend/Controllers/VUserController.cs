@@ -10,7 +10,7 @@ namespace BloodBankFrontend.Controllers
 
         public VUserController(IHttpClientFactory factory)
         {
-            client = factory.CreateClient();
+            client = factory.CreateClient("BloodBankApi");
 
             
         }

@@ -59,50 +59,60 @@ else
                              @request.AdditionalInformation
                         </td>
 
+                        <td class="align-middle">
                         
-                        @{
-                            if (request.Status == "Pending")
-                            {
-                                <td class="text-bg-warning">
-                                    Pending
-                                </td>
-                            }
-                            else if (request.Status == "Accepted")
-                            {
-                                <td class="text-bg-success">
-                                    Accepted
-                                </td>
-                            }
-                            else if (request.Status == "Rejected")
-                            {
-                                <td class="text-bg-danger">
-                                    Rejected
-                                </td>
-                            }
-                            else if (request.Status == "Cancelled")
-                            {
-                                <td class="text-bg-primary">
-                                    Cancelled
-                                </td>
-                            }
-                            @* else
+                            @{
+                                if (request.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning">
+                                        Pending
+                                    </span>
+                                }
+                                else if (request.Status == "Accepted")
+                                {
+                                    <span class="badge bg-success">
+                                        Accepted
+                                    </span>
+                                }
+                                else if (request.Status == "Rejected")
+                                {
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+                                }
+                                else if (request.Status == "Cancelled")
+                                {
+                                    <span class="badge bg-primary">
+                                        Cancelled
+                                    </span>
+                                }
+
+                                else if (request.Status == "Completed")
+                                {
+                                    <span class="badge bg-info text-dark">
+                                        Completed
+                                    </span>
+                                }
+                                @* else
                                     {
                                         <span class="badge bg-secondary">
                                             @request.Status
                                         </span>
                                     } *@
-                        }
+                            }
                         
+                        </td>
+
 
                         <td>
                             @if (request.Status == "Pending")
                             {
                                 <div class="d-flex align-items-center gap-2">
-                                    <a class="btn btn-success" asp-controller="Donor" asp-action="AcceptRequest" asp-route-id="@request.Id" asp-route-senderId="@request.DonorId" asp-route-ReceiverId="@request.ReceiverId">
+                                    <a class="badge btn btn-success fs-6" asp-controller="Donor" asp-action="AcceptRequest" asp-route-id="@request.Id" asp-route-senderId="@request.DonorId" asp-route-ReceiverId="@request.ReceiverId">
                                         Accept
                                     </a>
 
-                                    <a class="btn btn-danger" asp-controller="Donor" asp-action="RejectRequest" asp-route-id="@request.Id" asp-route-senderId="@request.DonorId" asp-route-ReceiverId="@request.ReceiverId">
+                                    <a class="badge btn btn-danger fs-6" asp-controller="Donor" asp-action="RejectRequest" asp-route-id="@request.Id" asp-route-senderId="@request.DonorId" asp-route-ReceiverId="@request.ReceiverId">
                                         Reject
                                     </a>
 
@@ -112,7 +122,7 @@ else
                             }
                             else
                             {
-                                <span class="text-muted">
+                                <span class="text-muted ">
                                     No Action
                                 </span>
                             }

@@ -1,31 +1,30 @@
-﻿using BloodBankBackend.EF;
-using BloodBankBackend.Models;
-using Microsoft.AspNetCore.Http;
+﻿
+using BloodBank.BLL.Services;
+using BloodBank.DAL.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace BloodBankBackend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class UserController(AppDbContext context) : ControllerBase
+    public class UserController(IUserService service) : ControllerBase
     {
         [HttpPost("register")]
-        public IActionResult Registration(User user)
+        public async Task<IActionResult> Registration([FromBody] User user)
         {
-            var Tuser = context.Users.FirstOrDefault(u => u.Email == user.Email);
-            if (Tuser != null)
+            if (!ModelState.IsValid)
             {
-                ModelState.AddModelError("Email", "User Already Exists");
+                return BadRequest(ModelState);
+            }
+
+            var result = await service.RegisterAsync(user);
+
+            if (!result)
+            {
                 return BadRequest("User Already Exists.");
             }
 
-            user.Id=Guid.NewGuid();
-            context.Users.Add(user);
-            context.SaveChanges();
-
             return Ok("Registration Successful.");
-
         }
     }
 }

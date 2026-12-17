@@ -1,98 +1,104 @@
 ﻿using AutoMapper;
-using BloodBankBackend.EF;
-using BloodBankBackend.Models.Dto;
-using Microsoft.AspNetCore.Http;
+using BloodBank.BLL.DTOs;
+using BloodBank.BLL.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using System.Diagnostics.Contracts;
 
 namespace BloodBankBackend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class DonorController(AppDbContext context,IMapper mapper) : ControllerBase
+    [Authorize(Roles ="Donor")]
+    public class DonorController(
+        IDonorService donorService,
+        IBloodRequestService requestService,
+        IMapper mapper) : ControllerBase
     {
-
         [HttpGet("ReceivedRequsts")]
-        public IActionResult ReceivedRequsts( Guid id)
+        public async Task<IActionResult> ReceivedRequsts(Guid id)
         {
-            var requests = context.BloodRequests.Include(d=>d.Receiver).Where(d=>d.DonorId==id).ToList();
+            var requests = await donorService.GetReceivedRequestsAsync(id);
 
-           
-            if (requests == null)
+            if (requests.Count == 0)
             {
                 return NotFound();
             }
 
-            var reqlist= mapper.Map<List<ReadReceivedRequestDto>>(requests);
+            var result = mapper.Map<List<ReadReceivedRequestDto>>(requests);
 
-            //foreach (var request in requests) {
-            //    reqlist.Add(new ReadReceivedRequestDto
-            //    {
-            //        RequestId = request.Id,
-            //        ReceiverId=request.ReceiverId,
-            //        DonorId=request.DonorId,
-            //        ReceiverName=request.Receiver.UserName,
-            //        //BloodGroup=request.BloodGroup,
-            //        Quantity=request.Quantity,
-            //        HospitalName=request.HospitalName,
-            //        HospitalLocation=request.HospitalLocation,
-            //        RequiredDate=request.RequiredDate,
-            //        ReceiverContactNumber=request.Receiver.PhoneNumber,
-            //        AdditionalInformation=request.AdditionalInformation,
-            //        Status=request.Status,
-            //    });
-            //}
-
-            return Ok(reqlist);
+            return Ok(result);
         }
 
         [HttpPut("AcceptRequest")]
-        public IActionResult AcceptRequest(Guid id)
+        //[HttpPut("AcceptRequest/{id}")]
+
+        public async Task<IActionResult> AcceptRequest(Guid id)
         {
-            var result = context.BloodRequests.Find(id);
+            var requests = await requestService.GetAllAsync();
 
-            if (result == null || result.Status== "Accepted") {
-                return NotFound("No dataa");
+            var request = requests.FirstOrDefault(r => r.Id == id);
+
+            if (request == null)
+            {
+                return NotFound("Request not found.");
             }
-            result.Status = "Accepted";
 
-            context.SaveChanges();
+            if (request.Status == "Rejected" || request.Status == "Cancelled")
+            {
+                return BadRequest($"Cannot accept this request because it is already {request.Status}.");
+            }
 
-            return Ok("Accepted");
+            if (request.Status == "Accepted")
+            {
+                return BadRequest("This request is already accepted.");
+            }
+
+            var result = await requestService.ChangeStatusAsync(id, "Accepted");
+
+            if (!result)
+            {
+                return NotFound("Failed to update request.");
+            }
+
+            return Ok("Request Accepted Successfully.");
         }
 
         [HttpPut("RejectRequest")]
-        public IActionResult RejectRequest(Guid id)
+        public async Task<IActionResult> RejectRequest(Guid id)
         {
-            var result = context.BloodRequests.Find(id);
+            var result = await requestService.ChangeStatusAsync(id, "Rejected");
 
-            if (result == null)
+            if (!result)
             {
                 return NotFound("No dataa");
             }
 
-            result.Status = "Rejected";
-
-            context.SaveChanges();
-
-            return Ok("Accepted");
+            return Ok("Rejected");
         }
 
         [HttpPut("SetIsReady")]
-        public IActionResult SetIsReady(Guid id,bool isReady)
+        public async Task<IActionResult> SetIsReady(Guid id, bool isReady)
         {
-            var result=context.Users.Find(id);
+            var result = await donorService.SetAvailabilityAsync(id, isReady);
 
-            if (result == null) {
+            if (!result)
+            {
                 return NotFound();
             }
 
-            result.IsAvailable= isReady;
-
-            context.SaveChanges();
-
             return Ok();
+        }
+
+        [HttpGet("Dashboard")]
+        [AllowAnonymous]
+        public async Task<IActionResult> Dashboard(Guid id)
+        {
+            var result = await donorService.GetDashboardAsync(id);
+
+            if (result == null)
+                return NotFound("Donor not found.");
+
+            return Ok(result);
         }
     }
 }

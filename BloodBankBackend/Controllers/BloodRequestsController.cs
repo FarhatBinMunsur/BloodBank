@@ -1,99 +1,58 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using BloodBankBackend.EF;
-using BloodBankBackend.Models;
-using BloodBankBackend.Models.Dto;
+﻿using BloodBank.BLL.DTOs;
+using BloodBank.BLL.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BloodBankBackend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class BloodRequestsController(AppDbContext context) : ControllerBase
+    public class BloodRequestsController(IBloodRequestService service) : ControllerBase
     {
-
         [HttpGet("getAllRequest")]
-        public IActionResult getAllRequest()
+        public async Task<IActionResult> GetAllRequest()
         {
-            var reqs=context.BloodRequests.ToList();
-            if (reqs == null)
+            var requests = await service.GetAllAsync();
+
+            if (requests.Count == 0)
             {
-                return NotFound();
+                return NotFound("No Blood Requests Found");
             }
-            return Ok(reqs);
+
+            return Ok(requests);
         }
 
-       
         [HttpPost("CreateRequest")]
-        public IActionResult CreateRequest(CreateBloodRequestDto request)
+        public async Task<IActionResult> CreateRequest([FromBody] CreateBloodRequestDto request)
         {
-            // Find Receiver
-            var receiver = context.Users.FirstOrDefault(
-                u => u.Id == request.ReceiverId &&
-                     u.Role == "Receiver");
-
-            if (receiver == null)
+            if (!ModelState.IsValid)
             {
-                return NotFound("Receiver not found.");
+                return BadRequest(ModelState);
             }
 
-            // Find Donor
-            var donor = context.Users.FirstOrDefault(
-                u => u.Id == request.DonorId &&
-                     u.Role == "Donor");
+            var id = await service.CreateAsync(request);
 
-            if (donor == null)
+            if (id == null)
             {
-                return NotFound("Donor not found.");
+                return NotFound("Receiver or donor not found.");
             }
 
-            // Validate date
-            if (request.RequiredDate.Date < DateTime.UtcNow.Date)
+            if (id == Guid.Empty)
             {
-                return BadRequest("Required date cannot be in the past.");
+                return BadRequest("Invalid request information.");
             }
 
-            // Create BloodRequest object
-            var bloodRequest = new BloodRequest
-            {
-                ReceiverId = request.ReceiverId,
-                DonorId = request.DonorId,
-                BloodGroup = request.BloodGroup,
-                Quantity = request.Quantity,
-                HospitalName = request.HospitalName,
-                HospitalLocation = request.HospitalLocation,
-                RequiredDate = request.RequiredDate,
-                ContactNumber = request.ContactNumber,
-                AdditionalInformation = request.AdditionalInformation,
-                Status = "Pending",
-                CreatedAt = DateTime.UtcNow
-            };
-
-            // Save into database
-            context.BloodRequests.Add(bloodRequest);
-
-            context.SaveChanges();
-
-            //return Ok(new
-            //{
-            //    message = "Blood request sent successfully.",
-            //    requestId = bloodRequest.Id
-            //});
-
-            return Ok(bloodRequest.Id);
+            return Ok(id);
         }
 
         [HttpGet("CancelRequest")]
-        public IActionResult CancelRequest(Guid id)
+        public async Task<IActionResult> CancelRequest(Guid id)
         {
-            var result = context.BloodRequests.FirstOrDefault(r=>r.Id==id);
+            var result = await service.ChangeStatusAsync(id, "Cancelled");
 
-            if(result == null || result.Status== "Cancelled")
+            if (!result)
             {
                 return NotFound();
             }
-
-            result.Status = "Cancelled";
-
-            context.SaveChanges();
 
             return Ok();
         }

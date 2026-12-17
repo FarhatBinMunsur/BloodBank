@@ -37,7 +37,7 @@
 </form>
 
 
-<table class="table table-bordered mt-4">
+<table class="table table-bordered mt-4" id="donorTable">
     <thead>
         <tr class="table table-dark ">
             
@@ -46,7 +46,7 @@
             <th>Address</th>
             <th>Blood Group</th>
             <th>Last Donation Date</th>
-            <th>Is Ready?</th>
+            <th onclick="sortByReady()" style="cursor:pointer;">Is Ready? ↕ </th>
             <th>Action</th>
         </tr>
     </thead>
@@ -78,14 +78,15 @@
 
                 }
 
-                <td class="@(isready == "Ready" ? "text-bg-success" : "text-bg-danger")">@isready</td>
-                
+                <td data-ready="@(isready == "Ready" ? "1" : "0")" class="text-center align-middle">
+                    <span class="@(isready == "Ready" ? "badge bg-success" : "badge bg-danger")">@isready</span>
+                </td>                
                 
                 @if (isready == "Ready")
                 {
                     <td>
                         @* <a class="btn btn-warning" asp-action="Edit" asp-controller="user" asp-route-id="@user.Id">Edit</a> *@
-                        <a class="btn btn-outline-primary fw-semibold" asp-controller="Receiver" asp-action="DonorDetails" asp-route-id="@user.Id" asp-route-page="">Details & Request</a>
+                        <a class=" btn btn-outline-primary fw-semibold" asp-controller="Receiver" asp-action="DonorDetails" asp-route-id="@user.Id" asp-route-page="">Details & Request</a>
                     </td>
                 }
 
@@ -102,3 +103,36 @@
         }
     </tbody>
 </table>
+
+
+<script>
+
+    let readyFirst = true;      //trrue- ready will come first
+
+    function sortByReady() {
+
+        let table = document.getElementById("donorTable");
+        let tbody = table.querySelector("tbody");
+
+        let rows = Array.from(tbody.querySelectorAll("tr"));
+
+        rows.sort((a, b) => {
+
+            let readyA = a.querySelector("[data-ready]").dataset.ready;
+            let readyB = b.querySelector("[data-ready]").dataset.ready;
+
+            if (readyFirst) {
+                return Number(readyB) - Number(readyA);
+            }
+            else {
+                return Number(readyA) - Number(readyB);
+            }
+
+        });
+
+        rows.forEach(row => tbody.appendChild(row));
+
+        readyFirst = !readyFirst;
+    }
+
+</script>

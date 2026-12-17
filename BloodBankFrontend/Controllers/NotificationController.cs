@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.AspNetCore.Http;
+using System.Net.Http.Json;
 namespace BloodBankFrontend.Controllers
 {
     public class NotificationController : Controller
@@ -8,7 +9,7 @@ namespace BloodBankFrontend.Controllers
 
         public NotificationController(IHttpClientFactory factory)
         {
-            client = factory.CreateClient();
+            client = factory.CreateClient("BloodBankApi");
 
         }
 
@@ -28,9 +29,25 @@ namespace BloodBankFrontend.Controllers
 
             //return View();
         }
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
+            ViewBag.UnreadCount = await GetUnreadCountAsync();
+
             return View();
+        }
+
+        private async Task<int> GetUnreadCountAsync()
+        {
+            var id = HttpContext.Session.GetString("Id");
+
+            var url = $"http://localhost:5138/api/Notification/UnreadCount?id={id}";
+
+            var response = await client.GetAsync(url);
+
+            if (!response.IsSuccessStatusCode)
+                return 0;
+
+            return await response.Content.ReadFromJsonAsync<int>();
         }
     }
 }

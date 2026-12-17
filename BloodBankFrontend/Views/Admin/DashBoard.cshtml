@@ -1,1 +1,152 @@
-﻿<h1>Hello @TempData["un"]</h1>
+﻿@model AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">Admin Dashboard</h2>
+
+    <!-- Admin Profile -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-4">
+            <div class="row align-items-center">
+
+                <div class="col-md-2 text-center mb-3 mb-md-0">
+                    <div class="bg-danger-subtle text-danger rounded-circle
+                        d-flex align-items-center justify-content-center mx-auto"
+                         style="width: 85px; height: 85px;">
+                        <i class="bi bi-person-fill fs-1"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-10">
+                    <h4 class="fw-bold mb-2"> Hello, @Model.Name</h4>
+                    
+                    <span class="badge bg-danger mb-4 px-3 py-2">
+                        Administrator
+                    </span>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <i class="bi bi-envelope-fill text-danger me-2"></i>
+                            @Model.Email
+                        </div>
+
+                        <div class="col-md-6 mb-2">
+                            <i class="bi bi-telephone-fill text-danger me-2"></i>
+                            @(string.IsNullOrWhiteSpace(Model.PhoneNumber)
+                                ? "Not provided"
+                                : Model.PhoneNumber)
+                        </div>
+                    </div>
+
+                    
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- User Statistics -->
+    <h5 class="fw-bold mb-3">User Statistics</h5>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0 border-start border-5 border-danger">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Total Donors</p>
+                            <h2 class="fw-bold mb-0">@Model.TotalDonors</h2>
+                        </div>
+                        <i class="bi bi-droplet-fill text-danger fs-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0 border-start border-4 border-primary">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Total Admins</p>
+                            <h2 class="fw-bold mb-0">@Model.TotalAdmins</h2>
+                        </div>
+                        <i class="bi bi-shield-fill-check text-primary fs-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0 border-start border-4 border-success">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Total Receivers</p>
+                            <h2 class="fw-bold mb-0">@Model.TotalReceivers</h2>
+                        </div>
+                        <i class="bi bi-people-fill text-success fs-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Blood Request Statistics -->
+    <h5 class="fw-bold mb-3">Blood Request Statistics</h5>
+
+    <div class="row g-3">
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0 border-end border-4 border-info">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Total Requests</p>
+                            <h2 class="fw-bold mb-0">@Model.TotalRequests</h2>
+                        </div>
+                        <i class="bi bi-clipboard-data-fill text-info fs-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0 border-end border-4 border-success">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Accepted Requests</p>
+                            <h2 class="fw-bold mb-0">@Model.AcceptedRequests</h2>
+                        </div>
+                        <i class="bi bi-check-circle-fill text-success fs-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card shadow-sm border-0 border-end border-4 border-warning">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-2">Pending Requests</p>
+                            <h2 class="fw-bold mb-0">@Model.PendingRequests</h2>
+                        </div>
+                        <i class="bi bi-hourglass-split text-warning fs-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,7 +1,10 @@
-﻿namespace BloodBankFrontend.Models
+﻿using System.Text.Json.Serialization;
+
+namespace BloodBankFrontend.Models
 {
     public class ReadBloodRequestViewModel
     {
+        [JsonPropertyName("id")]
         public Guid RequestId { get; set; }
 
         public string DonorName { get; set; }

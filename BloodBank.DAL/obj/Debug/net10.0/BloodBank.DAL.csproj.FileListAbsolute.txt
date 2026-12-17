@@ -1,0 +1,17 @@
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\bin\Debug\net10.0\BloodBank.DAL.deps.json
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\bin\Debug\net10.0\BloodBank.DAL.runtimeconfig.json
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\bin\Debug\net10.0\BloodBank.DAL.runtimeconfig.dev.json
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\bin\Debug\net10.0\BloodBank.DAL.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\bin\Debug\net10.0\BloodBank.DAL.pdb
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\BloodBank.DAL.csproj.AssemblyReference.cache
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\BloodBank.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\BloodBank.DAL.AssemblyInfoInputs.cache
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\BloodBank.DAL.AssemblyInfo.cs
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\BloodBank.DAL.csproj.CoreCompileInputs.cache
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\BloodBank.DAL.sourcelink.json
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\BloodBank.DAL.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\refint\BloodBank.DAL.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\BloodBank.DAL.pdb
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\BloodBank.DAL.genruntimeconfig.cache
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\ref\BloodBank.DAL.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBank.DAL\obj\Debug\net10.0\BloodBan.415820D7.Up2Date

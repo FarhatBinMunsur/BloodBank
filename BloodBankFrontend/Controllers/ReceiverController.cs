@@ -1,8 +1,10 @@
 ﻿using BloodBankFrontend.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BloodBankFrontend.Controllers
 {
+    [Authorize(Roles ="Receiver")]
     public class ReceiverController : Controller
     {
 
@@ -10,14 +12,11 @@ namespace BloodBankFrontend.Controllers
 
         public ReceiverController(IHttpClientFactory factory)
         {
-            client = factory.CreateClient();
+            client = factory.CreateClient("BloodBankApi");
 
         }
 
-        public IActionResult DashBoard()
-        {
-            return View();
-        }
+        
 
         [HttpGet]
         public async Task<IActionResult> FindDonors()
@@ -146,7 +145,7 @@ namespace BloodBankFrontend.Controllers
 
             var donorId = model.Request.DonorId;
 
-            this.SendNotification(requestId, receiverId, donorId);
+            await SendNotification(requestId, receiverId, donorId);
             return RedirectToAction("MyRequests");
         }
 
@@ -171,21 +170,27 @@ namespace BloodBankFrontend.Controllers
         }
 
         [HttpGet]
-
-        public async Task<IActionResult> CancelRequest(Guid id) {
-
-            var url = $"http://localhost:5138/api/BloodRequests/CancelRequest?id={id}";
+        
+        public async Task<IActionResult> CancelRequest(Guid id)
+        {
+            var url = $"api/BloodRequests/CancelRequest?id={id}";
 
             var response = await client.GetAsync(url);
 
             if (response.IsSuccessStatusCode)
             {
-                ViewData["error"] = "Cancelled Successfully";
+                TempData["Success"] = "Request cancelled successfully.";
+            }
+            else if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            {
+                TempData["Error"] = "Request not found.";
+            }
+            else
+            {
+                TempData["Error"] = "Failed to cancel the request.";
             }
 
-
             return RedirectToAction("MyRequests");
-
         }
 
 
@@ -248,6 +253,56 @@ namespace BloodBankFrontend.Controllers
             var donors = await response.Content.ReadFromJsonAsync<List<UserViewModel>>();
 
             return View("FindDonors", donors);
+        }
+
+        public async Task<IActionResult> Dashboard()
+        {
+            // Get receiver ID from session
+            var userId = HttpContext.Session.GetString("Id");
+
+            if (!Guid.TryParse(userId, out Guid id))
+            {
+                return RedirectToAction("Index", "Login");
+            }
+
+            // Call Backend API
+            var response = await client.GetAsync(
+                $"api/Receiver/Dashboard?id={id}");
+
+            if (!response.IsSuccessStatusCode)
+            {
+                TempData["Error"] = "Unable to load receiver dashboard.";
+                return View(new ReceiverDashboardViewModel());
+            }
+
+            var result = await response.Content
+                .ReadFromJsonAsync<ReceiverDashboardViewModel>();
+
+            if (result == null)
+            {
+                return View(new ReceiverDashboardViewModel());
+            }
+
+            return View(result);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> CompleteRequest(Guid id)
+        {
+            var response = await client.PostAsync($"http://localhost:5138/api/Receiver/CompleteRequest/{id}",null);
+
+            if (response.IsSuccessStatusCode)
+            {
+                ViewData["Success"] = "Blood donation marked as completed!";
+            }
+            else
+            {
+                var error = await response.Content.ReadAsStringAsync();
+
+                ViewData["Error"] = "Unable to complete request. " + error;
+            }
+
+            return RedirectToAction("MyRequests");
         }
 
     }

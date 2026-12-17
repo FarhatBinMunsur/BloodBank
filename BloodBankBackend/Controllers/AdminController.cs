@@ -1,22 +1,22 @@
-﻿using BloodBankBackend.EF;
-using BloodBankBackend.Models;
-using Microsoft.AspNetCore.Http;
+﻿using BloodBank.BLL.Services;
+using BloodBank.DAL.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Reflection.Metadata.Ecma335;
 
 namespace BloodBankBackend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class AdminController(AppDbContext context): ControllerBase
+    [Authorize(Roles ="Admin")]
+    public class AdminController(IAdminService service) : ControllerBase
     {
-
         [HttpGet("getAllAdmin")]
-        public IActionResult GetAllAdmin()
+        public async Task<IActionResult> GetAllAdmin()
         {
-            var admins=context.Users.Where(u=>u.Role=="Admin").ToList();
+            var admins = await service.GetAdminsAsync();
 
-            if (admins == null) { 
+            if (admins.Count == 0)
+            {
                 return NotFound("No Admins Found");
             }
 
@@ -24,27 +24,27 @@ namespace BloodBankBackend.Controllers
         }
 
         [HttpDelete("deleteadmin")]
-        public IActionResult DeleteAdmin(Guid id)
+        public async Task<IActionResult> DeleteAdmin(Guid id)
         {
-            var countadmin = context.Users.Where(a => a.Role == "Admin").Count();
+            var result = await service.DeleteAsync(id);
 
-            if (countadmin == 1) {
-                return BadRequest("Must Have atleast one admin. Can't Delete. ");
+            if (result.Error != null)
+            {
+                return BadRequest(result.Error);
             }
 
-            var admin = context.Users.Find(id);
-            if (admin == null) { 
+            if (!result.Success)
+            {
                 return NotFound();
             }
-            context.Users.Remove(admin);
-            context.SaveChanges();
 
             return Ok("Deleted");
         }
 
         [HttpGet("editadmin")]
-        public IActionResult EditAdmin(Guid id) {
-            var user = context.Users.Find(id);
+        public async Task<IActionResult> EditAdmin(Guid id)
+        {
+            var user = await service.GetByIdAsync(id);
 
             if (user == null)
             {
@@ -55,40 +55,45 @@ namespace BloodBankBackend.Controllers
         }
 
         [HttpPatch("editadminPatch")]
-        public IActionResult EditAdmin([FromBody] User user)
+        public async Task<IActionResult> EditAdmin([FromBody] User user)
         {
-            var admin = context.Users.Find(user.Id);
+            var updated = await service.UpdateAsync(user);
 
-            if (admin == null)
+            if (!updated)
             {
                 return NotFound();
             }
 
-            admin.UserName = user.UserName;
-            admin.Email = user.Email;
-            admin.PhoneNumber= user.PhoneNumber;
-            admin.Location = user.Location; 
-
-            context.SaveChanges();
+            var admin = await service.GetByIdAsync(user.Id);
 
             return Ok(admin);
         }
 
         [HttpGet("getalluser")]
-        public IActionResult getAllUsers()
+        public async Task<IActionResult> GetAllUsers()
         {
-            var users = context.Users.Where(u=>u.Role=="Donor" || u.Role=="Receiver").ToList();
+            var users = await service.GetNonAdminsAsync();
 
-            if (users == null)
+            if (users.Count == 0)
             {
                 return NotFound();
-
             }
 
             return Ok(users);
         }
 
+        [HttpGet("Dashboard")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Dashboard(Guid id)
+        {
+            var result = await service.GetDashboardAsync(id);
 
+            if (result == null)
+            {
+                return NotFound("Admin not found.");
+            }
 
+            return Ok(result);
+        }
     }
 }

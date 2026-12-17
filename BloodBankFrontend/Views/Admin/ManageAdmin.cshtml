@@ -3,7 +3,10 @@
 <div class="row">
     <h1 class="text-capitalize fw-bold mb-4 col-10">Admin Operations</h1>
 
-    <a class="col-2 btn btn-success mb-4 justify-content-end" asp-action="CreateAdmin" asp-controller="Admin">Create Admin</a>
+    <a class="col-2 btn btn-success mb-4 justify-content-end" asp-action="CreateAdmin" asp-controller="Admin">
+        <i class="bi bi-person-add fs-5 me-1"></i>
+        Create Admin
+        </a>
 
 </div>
 
@@ -48,8 +51,14 @@
                 <td>@admin.Email</td>
                 <td>@admin.Location</td>
                 <td>
-                    <a class="btn btn-warning" asp-action="Edit" asp-controller="Admin" asp-route-id="@admin.Id">Edit</a>
-                    <a class="btn btn-danger" asp-controller="Admin" asp-action="Delete" asp-route-did="@admin.Id" asp-route-page="ManageUser">Delete</a>
+                    <a class="btn btn-warning" asp-action="Edit" asp-controller="Admin" asp-route-id="@admin.Id">
+                        <i class="bi bi-pencil-square fs-6 me-1"></i>
+                        Edit
+                    </a>
+                    <a class="btn btn-danger" asp-controller="Admin" asp-action="Delete" asp-route-did="@admin.Id" asp-route-page="ManageAdmin">
+                        <i class="bi bi-person-x fs-6"></i>
+                        Delete
+                    </a>
                 </td>
             </tr>
         }

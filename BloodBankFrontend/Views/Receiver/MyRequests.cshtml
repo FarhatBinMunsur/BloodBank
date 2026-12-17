@@ -29,9 +29,9 @@
     
 
     </div>
-                <table class="table table-striped" >
+                <table class="table table-striped table-responsive " id="reqTable" >
 
-                    <thead class="table-info">
+                    <thead class="table-danger align-middle mx-0">
                         <tr>
                             <th>Donor Name</th>
                             <th>Blood Group</th>
@@ -66,8 +66,9 @@
 
                                 <td>
                                     <div class="fw-semibold">
-                                        @request.HospitalName
-                                        @request.HospitalLocation
+                                        @request.HospitalName <br />
+                                    <span class="text-muted ">Location:</span>
+                                    @request.HospitalLocation
                                     </div>
 
                                     
@@ -86,28 +87,35 @@
                                 @{
                                         if (request.Status == "Pending")
                                     {
-                                        <td class="text-bg-warning">
-                                            Pending
+                                        <td  class="text-center align-middle">
+                                                <span class="badge bg-warning text-black"> Pending </span> 
                                         </td>
                                     }
                                     else if (request.Status == "Accepted")
                                     {
-                                        <td class="text-bg-success">
-                                            Accepted
+                                        <td  class="text-center align-middle">
+                                                <span class="badge bg-success text-white"> Accepted </span>
                                         </td>
                                     }
                                     else if (request.Status == "Rejected")
                                     {
-                                        <td class="text-bg-danger">
-                                            Rejected
-                                        </td>
+                                         <td class="text-center align-middle">
+                                                <span class="badge bg-danger text-white"> Rejected </span>
+                                         </td>
                                     }
                                     else if (request.Status == "Cancelled")
                                     {
-                                        <td class="text-bg-primary">
-                                            Cancelled
+                                          <td class="text-center align-middle">
+                                                <span class="badge bg-info text-black"> Cancelled </span>
+                                          </td>
+                                    }
+                                    else if (request.Status == "Completed")
+                                    {
+                                        <td class="text-center align-middle">
+                                            <span class="badge bg-primary text-white"> Completed </span>
                                         </td>
                                     }
+                                    
                                     @* else
                                     {
                                         <span class="badge bg-secondary">
@@ -121,15 +129,24 @@
                                 </td>
 
                                 @{
-                                    if (request.Status != "Pending")
+                    if (request.Status == "Cancelled" || request.Status == "Rejected" || request.Status == "Completed" )
                                     {
-                                           <td class="text-bg-info">Unavailable</td>                    
+                                            <td class="text-center align-middle">
+                                                <span class="badge bg-info text-black"> Unavailable </span>
+                                            </td>                                    
                                     }
+
+                                    else if (request.Status == "Accepted")
+                                        {
+                                            <td class="text-center align-middle">
+                                                <a class="border fs-6 border-warning-subtle border-3 badge btn btn-success text-white d-inline-block text-center" asp-action="CompleteRequest" asp-controller="Receiver" asp-route-id="@request.RequestId">Completed</a>
+                                            </td>
+                                        }
 
                                     else
                                         {
-                                            <td class="bg-info align-content-center">
-                                                <a class="btn btn-danger" asp-action="CancelRequest" asp-controller="Receiver" asp-route-id="@request.RequestId">Cancel</a>
+                                            <td class="text-center align-middle">
+                                                <a class="border fs-6 border-danger border-2 badge btn btn-warning text-black d-inline-block text-center" asp-action="CancelRequest" asp-controller="Receiver" asp-route-id="@request.RequestId">Cancel</a>
                                             </td>
                                         }
 
@@ -141,3 +158,85 @@
 
                 </table>
 
+<div class="d-flex justify-content-end align-items-center gap-3 mt-3 ">
+
+    <button class="btn btn-outline-primary"
+            id="prevBtn"
+            onclick="changePage(-1)">
+        Previous
+    </button>
+
+    <span id="pageInfo"></span>
+
+    <button class="btn btn-outline-primary"
+            id="nextBtn"
+            onclick="changePage(1)">
+        Next
+    </button>
+
+</div>
+
+
+
+
+@* Pagination *@
+
+<script>
+
+    let currentPage = 1;
+    let pageSize = 5;
+
+    let table = document.getElementById("reqTable");
+    let tbody = table.querySelector("tbody");
+
+    let allRows = Array.from(tbody.querySelectorAll("tr"));
+
+
+    function displayPage() {
+
+        // Calculate total pages
+        let totalPages = Math.ceil(allRows.length / pageSize);
+
+        // Calculate starting and ending index
+        let start = (currentPage - 1) * pageSize;
+        let end = start + pageSize;
+
+        // Remove existing rows
+        tbody.innerHTML = "";
+
+        // Display current page rows
+        allRows.slice(start, end).forEach(row => {
+            tbody.appendChild(row);
+        });
+
+        // Update page information
+        document.getElementById("pageInfo").innerText =`Page ${currentPage} of ${totalPages}`;
+
+        // Disable buttons when necessary
+        document.getElementById("prevBtn").disabled = currentPage === 1;
+
+        document.getElementById("nextBtn").disabled = currentPage >= totalPages;
+    }
+
+
+    // Change page
+    function changePage(direction) {
+
+        let totalPages = Math.ceil(allRows.length / pageSize);
+
+        currentPage += direction;
+
+        if (currentPage < 1)
+            currentPage = 1;
+
+        if (currentPage > totalPages)
+            currentPage = totalPages;
+
+        displayPage();
+    }
+
+
+    // Initial display
+    displayPage();
+
+</script>

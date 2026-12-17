@@ -1,118 +1,122 @@
-﻿using AutoMapper;
-using Azure.Core;
-using BloodBankBackend.EF;
-using BloodBankBackend.Guard;
-using BloodBankBackend.Models.Dto;
-using Microsoft.AspNetCore.Http;
+﻿
+using AutoMapper;
+using BloodBank.BLL.DTOs;
+using BloodBank.BLL.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.Security.Claims;
 
 namespace BloodBankBackend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    //[SessionAuthorizer]
-    public class ReceiverController(AppDbContext context, IMapper mapper) : ControllerBase
+    [Authorize(Roles ="Receiver")]
+    public class ReceiverController(
+        IReceiverService receiverService,
+        IBloodRequestService requestService,
+        IMapper mapper) : ControllerBase
     {
-
         [HttpGet]
         public IActionResult DashBoard()
         {
             return Ok();
         }
 
-
-        public IActionResult CreateRequest() {
-            return Ok();
-        }
-
         [HttpGet("getdonors")]
-        public IActionResult GetDonors()
+        public async Task<IActionResult> GetDonors()
         {
-            var Donors = context.Users.Where(d=>d.Role=="Donor").ToList();
+            var donors = await receiverService.GetDonorsAsync();
 
-            if (Donors.Count==0)
+            if (donors.Count == 0)
             {
                 return NotFound("No Donors");
             }
 
-            var result = mapper.Map<List<GetDonorsDto>>(Donors);        //No mapping will show pass
+            var result = mapper.Map<List<GetDonorsDto>>(donors);
+
             return Ok(result);
         }
 
         [HttpGet("GetDetailsOfDonor")]
-        public IActionResult GetDetailsOfDonor(Guid id)
+        public async Task<IActionResult> GetDetailsOfDonor(Guid id)
         {
-            var donor = context.Users.FirstOrDefault(d => d.Id==id);
+            var donor = await receiverService.GetDonorAsync(id);
 
-            if (donor == null) {
+            if (donor == null)
+            {
                 return NotFound();
             }
 
             var result = mapper.Map<GetDonorsDto>(donor);
 
             return Ok(result);
-
-            //return Ok(donor);
-
         }
 
         [HttpGet("MyRequest")]
-        public IActionResult GetSentRequests(Guid id)
+        public async Task<IActionResult> GetSentRequests(Guid id)
         {
-            //var result=context.BloodRequests.Where(r=>r.ReceiverId==id).ToList();
+            var requests = await requestService.GetForReceiverAsync(id);
 
-            var result = context.BloodRequests.Include(r => r.Donor).Where(r => r.ReceiverId == id).ToList();
-
-            if (result.Count==0) { 
+            if (requests.Count == 0)
+            {
                 return NotFound();
             }
 
-            var myRequests=mapper.Map<List<ReadBloodRequestDto>>(result);
+            var result = mapper.Map<List<ReadBloodRequestDto>>(requests);
 
-            //foreach (var r in result) {
-            //    myRequests.Add(
-            //            new ReadBloodRequestDto
-            //            {
-            //                RequestId=r.Id,
-            //                DonorName=r.Donor.UserName,
-            //                BloodGroup=r.BloodGroup,
-            //                Quantity=r.Quantity,
-            //                HospitalName=r.HospitalName,
-            //                HospitalLocation=r.HospitalLocation,
-            //                RequiredDate=r.RequiredDate,
-            //                DonorContactNumber=r.Donor.PhoneNumber,
-            //                AdditionalInformation=r.AdditionalInformation,
-            //                Status=r.Status
-
-            //            }
-            //    );
-            //}
-
-
-            return Ok(myRequests);
+            return Ok(result);
         }
 
         [HttpGet("FilterBg")]
-        public IActionResult FilterBg(string BgValue)
+        public async Task<IActionResult> FilterBg(string BgValue)
         {
-            var Donors = context.Users.Where(d => d.BloodGroup == BgValue).ToList();
+            var donors = await receiverService.GetDonorsAsync(BgValue);
 
-            if (Donors.Count == 0)
+            if (donors.Count == 0)
             {
                 return NotFound("No Donors");
             }
 
-            var result = mapper.Map<List<GetDonorsDto>>(Donors);
+            var result = mapper.Map<List<GetDonorsDto>>(donors);
 
             return Ok(result);
-
-            //return Ok(Donors);
         }
 
+        [HttpGet("Dashboard")]
+        public async Task<IActionResult> Dashboard(Guid id)
+        {
+            var result = await receiverService.GetDashboardAsync(id);
 
+            if (result == null)
+                return NotFound("Receiver not found.");
 
+            return Ok(result);
+        }
 
+        [HttpPost("CompleteRequest/{requestId:guid}")]
+        public async Task<IActionResult> CompleteRequest(Guid requestId)
+        {
+            // Get the logged-in receiver's ID from JWT claims
+            var receiverIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!Guid.TryParse(receiverIdValue, out Guid receiverId))
+            {
+                return Unauthorized("Invalid receiver.");
+            }
+
+            var result = await receiverService.MarkRequestCompletedAsync(
+                receiverId,
+                requestId
+            );
+
+            if (!result)
+            {
+                return BadRequest(
+                    "Request cannot be completed. It may not exist, may not belong to you, or may not be accepted."
+                );
+            }
+
+            return Ok("Blood donation marked as completed successfully.");
+        }
     }
 }

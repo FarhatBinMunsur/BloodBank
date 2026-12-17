@@ -1,18 +1,329 @@
-﻿@model UserViewModel
+﻿@model DonorDashboardViewModel
 
-<h1>Donor Dashboard</h1>
+@{
+    ViewData["Title"] = "Donor Dashboard";
+}
 
-<h2>Hello @ViewBag.userName</h2>
-<h4>Email: @ViewBag.email</h4>
-<h4>ID: @ViewBag.Id</h4>
+<div class="container-fluid p-3">
 
-<div class="border border-3 p-4 m-4 border-warning ">
-    Are you ready to donate blood?
-    <br />
-    <form asp-action="SetIsReady" asp-controller="Donor">
-        <input type="radio" name="isReady" value="true" class="form-check-input" /> Ready
-        <input type="radio" name="isReady" value="false" class="form-check-input" /> Not Ready
-        <br />
-        <input type="submit" class="btn btn-info mt-3" value="Save">
-    </form>
+    @* <h1 class="fw-bold mb-4">Donor Dashboard</h1> *@
+
+    @if (Model == null)
+    {
+        <div class="alert alert-danger">
+            Unable to load donor dashboard.
+        </div>
+    }
+    else
+    {
+        <!-- DONOR INFORMATION -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between
+                    align-items-center mb-3">
+
+                    <div>
+                        <h3 class="fw-bold mb-1 text-danger">
+                            Hello, @Model.UserName
+                        </h3>
+                        <p class="text-muted mb-0">
+                            Donor Information
+                        </p>
+                    </div>
+
+                    <span class="badge bg-danger fs-6 p-2">
+                        Donor
+                    </span>
+                </div>
+
+                <hr />
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+                        <small class="text-muted">Your ID</small>
+                        <h6 class="text-break">@Model.Id</h6>
+                    </div>
+
+                    <div class="col-md-3">
+                        <small class="text-muted">Name</small>
+                        <h6>@Model.UserName</h6>
+                    </div>
+
+                    <div class="col-md-3">
+                        <small class="text-muted">Email</small>
+                        <h6>@Model.Email</h6>
+                    </div>
+
+                    <div class="col-md-3">
+                        <small class="text-muted">Blood Group</small>
+                        <h6 class="text-danger fw-bold fs-4">
+                            @Model.BloodGroup
+                        </h6>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+       
+        <!-- REQUEST STATISTICS -->
+        <div class="row g-3 mb-4 justify-content-center">
+
+            <!-- Total Requests -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 border-end border-4 border-primary">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2">Total Requests</p>
+                                <h2 class="fw-bold text-primary mb-0">
+                                    @Model.TotalRequests
+                                </h2>
+                            </div>
+                            <i class="bi bi-clipboard-data-fill text-primary fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Requests -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 border-end border-4 border-success">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2">Donation Completed</p>
+                                <h2 class="fw-bold text-success mb-0">
+                                    @Model.CompletedRequests
+                                </h2>
+                            </div>
+                            <i class="bi bi-clipboard-check-fill text-success fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row g-3 mb-4">
+
+            <!-- Pending Requests -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 border-end border-4 border-warning h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2">Pending Requests</p>
+                                <h2 class="fw-bold text-warning mb-0">
+                                    @Model.PendingRequests
+                                </h2>
+                            </div>
+                            <i class="bi bi-hourglass-split text-warning fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accepted Requests -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 border-end border-4 border-info h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2">Accepted Requests</p>
+                                <h2 class="fw-bold text-info-emphasis mb-0">
+                                    @Model.AcceptedRequests
+                                </h2>
+                            </div>
+                            <i class="bi bi-patch-check-fill text-info-emphasis fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rejected Requests -->
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 border-end border-4 border-danger h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <p class="text-muted mb-2">Rejected Requests</p>
+                                <h2 class="fw-bold text-danger mb-0">
+                                    @Model.RejectedRequests
+                                </h2>
+                            </div>
+                            <i class="bi bi-x-circle-fill text-danger fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card shadow-sm p-4">
+            <h4 class="text-danger fw-bold">Next Donation Availability</h4>
+
+            @if (Model.LastDonatedDate == null)
+            {
+                <h5 class="text-success">
+                    You have not donated yet.
+                </h5>
+                <p>You are eligible to donate.</p>
+            }
+            else if (Model.CanDonate)
+            {
+                <h5 class="text-success">
+                    You are eligible to donate!
+                </h5>
+            }
+            else
+            {
+                <p>Next available date:</p>
+
+                <h5>
+                    @Model.NextAvailableDate?.ToString("dd MMMM yyyy")
+                </h5>
+
+                <div class="d-flex gap-3 mt-3">
+                    <div class="border rounded p-3 text-center">
+                        <h3 id="days">00</h3>
+                        Days
+                    </div>
+
+                    <div class="border rounded p-3 text-center">
+                        <h3 id="hours">00</h3>
+                        Hours
+                    </div>
+
+                    <div class="border rounded p-3 text-center">
+                        <h3 id="minutes">00</h3>
+                        Minutes
+                    </div>
+
+                    <div class="border rounded p-3 text-center">
+                        <h3 id="seconds">00</h3>
+                        Seconds
+                    </div>
+                </div>
+            }
+        </div>
+
+
+        <!-- AVAILABILITY -->
+        <div class="card shadow-sm mt-4">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between
+                    align-items-center mb-3">
+
+                    <h4 class="fw-bold mb-0 text-danger">
+                        Donation Availability
+                    </h4>
+
+                    @if (Model.IsReady)
+                    {
+                        <span class="badge bg-success fs-6">
+                            Ready
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger fs-6">
+                            Not Ready
+                        </span>
+                    }
+
+                </div>
+
+                <hr />
+
+                <form asp-action="SetIsReady"
+                      asp-controller="Donor"
+                      method="post">
+
+                    <p class="fw-semibold">Are you ready to donate blood?</p>
+
+                    <div class="form-check">
+                        <input type="radio"
+                               name="isReady"
+                               value="true"
+                               class="form-check-input"
+                               id="ready"
+                               checked="@Model.IsReady" />
+
+                        <label class="form-check-label"
+                               for="ready">
+                            Ready
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="radio"
+                               name="isReady"
+                               value="false"
+                               class="form-check-input"
+                               id="notReady"
+                               checked="@(!Model.IsReady)" />
+
+                        <label class="form-check-label"
+                               for="notReady">
+                            Not Ready
+                        </label>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-danger mt-3">
+                        Save Availability
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    }
+
 </div>
+
+
+
+
+@if (Model.NextAvailableDate != null && !Model.CanDonate)
+{
+    <script>
+        const nextAvailableDate = new Date(
+            "@Model.NextAvailableDate.Value.ToUniversalTime().ToString("o")"
+        ).getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = nextAvailableDate - now;
+
+            if (distance <= 0) {
+                location.reload();
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor(
+                (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+            );
+            const minutes = Math.floor(
+                (distance % (1000 * 60 * 60)) / (1000 * 60)
+            );
+            const seconds = Math.floor(
+                (distance % (1000 * 60)) / 1000
+            );
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+}
