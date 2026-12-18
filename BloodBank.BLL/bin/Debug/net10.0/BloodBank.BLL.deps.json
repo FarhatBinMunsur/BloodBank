@@ -18,8 +18,6 @@
       },
       "AutoMapper/17.0.0": {
         "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
-          "Microsoft.Extensions.Options": "10.0.15",
           "Microsoft.IdentityModel.JsonWebTokens": "8.14.0"
         },
         "runtime": {
@@ -81,15 +79,13 @@
           "Azure.Core": "1.50.0",
           "Azure.Identity": "1.17.1",
           "Microsoft.Data.SqlClient.SNI.runtime": "6.0.3",
-          "Microsoft.Extensions.Caching.Memory": "10.0.15",
           "Microsoft.Identity.Client": "4.84.2",
           "Microsoft.Identity.Client.Broker": "4.84.2",
           "Microsoft.IdentityModel.JsonWebTokens": "8.14.0",
           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "7.7.1",
           "Microsoft.SqlServer.Server": "1.0.0",
           "System.Configuration.ConfigurationManager": "9.0.11",
-          "System.IdentityModel.Tokens.Jwt": "7.7.1",
-          "System.Security.Cryptography.Pkcs": "10.0.13"
+          "System.IdentityModel.Tokens.Jwt": "7.7.1"
         },
         "runtime": {
           "lib/net9.0/Microsoft.Data.SqlClient.dll": {
@@ -193,9 +189,7 @@
       },
       "Microsoft.EntityFrameworkCore/10.0.15": {
         "dependencies": {
-          "Microsoft.EntityFrameworkCore.Abstractions": "10.0.15",
-          "Microsoft.Extensions.Caching.Memory": "10.0.15",
-          "Microsoft.Extensions.Logging": "10.0.15"
+          "Microsoft.EntityFrameworkCore.Abstractions": "10.0.15"
         },
         "runtime": {
           "lib/net10.0/Microsoft.EntityFrameworkCore.dll": {
@@ -216,10 +210,7 @@
       },
       "Microsoft.EntityFrameworkCore.Relational/10.0.15": {
         "dependencies": {
-          "Microsoft.EntityFrameworkCore": "10.0.15",
-          "Microsoft.Extensions.Caching.Memory": "10.0.15",
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.15",
-          "Microsoft.Extensions.Logging": "10.0.15"
+          "Microsoft.EntityFrameworkCore": "10.0.15"
         },
         "runtime": {
           "lib/net10.0/Microsoft.EntityFrameworkCore.Relational.dll": {
@@ -232,126 +223,13 @@
       "Microsoft.EntityFrameworkCore.SqlServer/10.0.15": {
         "dependencies": {
           "Microsoft.Data.SqlClient": "6.1.7",
-          "Microsoft.EntityFrameworkCore.Relational": "10.0.15",
-          "Microsoft.Extensions.Caching.Memory": "10.0.15",
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.15",
-          "Microsoft.Extensions.Logging": "10.0.15",
-          "System.Security.Cryptography.Pkcs": "10.0.13"
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.15"
         },
         "runtime": {
           "lib/net10.0/Microsoft.EntityFrameworkCore.SqlServer.dll": {
             "assemblyVersion": "10.0.15.0",
             "fileVersion": "10.0.1526.53008",
             "localPath": "Microsoft.EntityFrameworkCore.SqlServer.dll"
-          }
-        }
-      },
-      "Microsoft.Extensions.Caching.Abstractions/10.0.15": {
-        "dependencies": {
-          "Microsoft.Extensions.Primitives": "10.0.15"
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Caching.Abstractions.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008",
-            "localPath": "Microsoft.Extensions.Caching.Abstractions.dll"
-          }
-        }
-      },
-      "Microsoft.Extensions.Caching.Memory/10.0.15": {
-        "dependencies": {
-          "Microsoft.Extensions.Caching.Abstractions": "10.0.15",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
-          "Microsoft.Extensions.Options": "10.0.15",
-          "Microsoft.Extensions.Primitives": "10.0.15"
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Caching.Memory.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008",
-            "localPath": "Microsoft.Extensions.Caching.Memory.dll"
-          }
-        }
-      },
-      "Microsoft.Extensions.Configuration.Abstractions/10.0.15": {
-        "dependencies": {
-          "Microsoft.Extensions.Primitives": "10.0.15"
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008",
-            "localPath": "Microsoft.Extensions.Configuration.Abstractions.dll"
-          }
-        }
-      },
-      "Microsoft.Extensions.DependencyInjection/10.0.15": {
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15"
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.DependencyInjection.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008",
-            "localPath": "Microsoft.Extensions.DependencyInjection.dll"
-          }
-        }
-      },
-      "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.15": {
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008",
-            "localPath": "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
-          }
-        }
-      },
-      "Microsoft.Extensions.Logging/10.0.15": {
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection": "10.0.15",
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
-          "Microsoft.Extensions.Options": "10.0.15"
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Logging.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008",
-            "localPath": "Microsoft.Extensions.Logging.dll"
-          }
-        }
-      },
-      "Microsoft.Extensions.Logging.Abstractions/10.0.15": {
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15"
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008",
-            "localPath": "Microsoft.Extensions.Logging.Abstractions.dll"
-          }
-        }
-      },
-      "Microsoft.Extensions.Options/10.0.15": {
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
-          "Microsoft.Extensions.Primitives": "10.0.15"
-        },
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Options.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008",
-            "localPath": "Microsoft.Extensions.Options.dll"
-          }
-        }
-      },
-      "Microsoft.Extensions.Primitives/10.0.15": {
-        "runtime": {
-          "lib/net10.0/Microsoft.Extensions.Primitives.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008",
-            "localPath": "Microsoft.Extensions.Primitives.dll"
           }
         }
       },
@@ -500,7 +378,6 @@
       },
       "Microsoft.IdentityModel.Tokens/8.14.0": {
         "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
           "Microsoft.IdentityModel.Logging": "8.14.0"
         },
         "runtime": {
@@ -522,7 +399,6 @@
       },
       "System.ClientModel/1.8.0": {
         "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
           "System.Memory.Data": "8.0.1"
         },
         "runtime": {
@@ -535,7 +411,6 @@
       },
       "System.Configuration.ConfigurationManager/9.0.11": {
         "dependencies": {
-          "System.Diagnostics.EventLog": "9.0.11",
           "System.Security.Cryptography.ProtectedData": "9.0.11"
         },
         "runtime": {
@@ -543,31 +418,6 @@
             "assemblyVersion": "9.0.0.0",
             "fileVersion": "9.0.1125.51716",
             "localPath": "System.Configuration.ConfigurationManager.dll"
-          }
-        }
-      },
-      "System.Diagnostics.EventLog/9.0.11": {
-        "runtime": {
-          "lib/net9.0/System.Diagnostics.EventLog.dll": {
-            "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.1125.51716",
-            "localPath": "System.Diagnostics.EventLog.dll"
-          }
-        },
-        "runtimeTargets": {
-          "runtimes/win/lib/net9.0/System.Diagnostics.EventLog.Messages.dll": {
-            "rid": "win",
-            "assetType": "runtime",
-            "assemblyVersion": "9.0.0.0",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/win/lib/net9.0/System.Diagnostics.EventLog.Messages.dll"
-          },
-          "runtimes/win/lib/net9.0/System.Diagnostics.EventLog.dll": {
-            "rid": "win",
-            "assetType": "runtime",
-            "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.1125.51716",
-            "localPath": "runtimes/win/lib/net9.0/System.Diagnostics.EventLog.dll"
           }
         }
       },
@@ -593,24 +443,6 @@
           }
         }
       },
-      "System.Security.Cryptography.Pkcs/10.0.13": {
-        "runtime": {
-          "lib/net10.0/System.Security.Cryptography.Pkcs.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1326.50504",
-            "localPath": "System.Security.Cryptography.Pkcs.dll"
-          }
-        },
-        "runtimeTargets": {
-          "runtimes/win/lib/net10.0/System.Security.Cryptography.Pkcs.dll": {
-            "rid": "win",
-            "assetType": "runtime",
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1326.50504",
-            "localPath": "runtimes/win/lib/net10.0/System.Security.Cryptography.Pkcs.dll"
-          }
-        }
-      },
       "System.Security.Cryptography.ProtectedData/9.0.11": {
         "runtime": {
           "lib/net9.0/System.Security.Cryptography.ProtectedData.dll": {
@@ -624,9 +456,7 @@
         "dependencies": {
           "Microsoft.Bcl.Cryptography": "10.0.16",
           "Microsoft.EntityFrameworkCore": "10.0.15",
-          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.15",
-          "Microsoft.Extensions.Configuration.Abstractions": "10.0.15",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15"
+          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.15"
         },
         "runtime": {
           "BloodBank.DAL.dll": {
@@ -720,69 +550,6 @@
       "path": "microsoft.entityframeworkcore.sqlserver/10.0.15",
       "hashPath": "microsoft.entityframeworkcore.sqlserver.10.0.15.nupkg.sha512"
     },
-    "Microsoft.Extensions.Caching.Abstractions/10.0.15": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-hzquYYxIDAOh5DZjqfWhm9jUILFguywE8KCBg+Sp4WYY1wND67qWllGXY5h2DrKneSGlqdFa0njngVT6sT+Brg==",
-      "path": "microsoft.extensions.caching.abstractions/10.0.15",
-      "hashPath": "microsoft.extensions.caching.abstractions.10.0.15.nupkg.sha512"
-    },
-    "Microsoft.Extensions.Caching.Memory/10.0.15": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-uTfEHyTAxSqly3dCfqG5jVh5LZBU3pdipc5I1XLjPB7tjPV6ZejQjdiARt40X6B2yvf/4/v7hNT5D/veuf6zRA==",
-      "path": "microsoft.extensions.caching.memory/10.0.15",
-      "hashPath": "microsoft.extensions.caching.memory.10.0.15.nupkg.sha512"
-    },
-    "Microsoft.Extensions.Configuration.Abstractions/10.0.15": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-0vztB/x4zuR/KT82cgTiiw9DqigfT1FjBgq9FjEFvJUgeacjTG4e7hWD2PCRXzL2kWWl/vBAwtXddIRV3AIU6Q==",
-      "path": "microsoft.extensions.configuration.abstractions/10.0.15",
-      "hashPath": "microsoft.extensions.configuration.abstractions.10.0.15.nupkg.sha512"
-    },
-    "Microsoft.Extensions.DependencyInjection/10.0.15": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-7DUIgHeJpBs1RG0hYwWDOImXP03+uPrV5KtyUPxrZsiWadlg95aYijNKCZ2j2UmufQAmN6XEQfx4B/J6TuE7lg==",
-      "path": "microsoft.extensions.dependencyinjection/10.0.15",
-      "hashPath": "microsoft.extensions.dependencyinjection.10.0.15.nupkg.sha512"
-    },
-    "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.15": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-KczR2nV7ooeimtZxAawPht/FJUHnX+uoWy7y4pba+iaRQBwUM2NwtiqZg+/FpZDHUf2RkkzveGkhMTWDNzmDUA==",
-      "path": "microsoft.extensions.dependencyinjection.abstractions/10.0.15",
-      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512"
-    },
-    "Microsoft.Extensions.Logging/10.0.15": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-Vya6t+hqCLeoZsbsJo5FzrEoOTK7syIeuaxLl3F8QagD3sXVxAQgmVEq5+jaA4gQ4yreg27fZ8gJH96bWtxoBQ==",
-      "path": "microsoft.extensions.logging/10.0.15",
-      "hashPath": "microsoft.extensions.logging.10.0.15.nupkg.sha512"
-    },
-    "Microsoft.Extensions.Logging.Abstractions/10.0.15": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-s5xzXGWqqlmmThMnQ1rnmL7QLwbluB2JqX9NaK8C9HPuHzN7kfmiddTRbwts5rQssATkh2B18RrofjeUD8g14A==",
-      "path": "microsoft.extensions.logging.abstractions/10.0.15",
-      "hashPath": "microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512"
-    },
-    "Microsoft.Extensions.Options/10.0.15": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-vF3ghTChyyX3BDqRFUurk+fn8vZySFmWHm4vIeeOQbBrjnPqWrr5ceyCb1jrGpMasYdcK9IuJskLVQZWBfNxCg==",
-      "path": "microsoft.extensions.options/10.0.15",
-      "hashPath": "microsoft.extensions.options.10.0.15.nupkg.sha512"
-    },
-    "Microsoft.Extensions.Primitives/10.0.15": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-NjzLiZ1/bYx8VwLqHxNnCfDTQQbCY7P1dwT7JM5FiANiaSfI6UKHi0/sla+jyRbOIbPAMJkhWQ/9pH3tMf+IrQ==",
-      "path": "microsoft.extensions.primitives/10.0.15",
-      "hashPath": "microsoft.extensions.primitives.10.0.15.nupkg.sha512"
-    },
     "Microsoft.Identity.Client/4.84.2": {
       "type": "package",
       "serviceable": true,
@@ -874,13 +641,6 @@
       "path": "system.configuration.configurationmanager/9.0.11",
       "hashPath": "system.configuration.configurationmanager.9.0.11.nupkg.sha512"
     },
-    "System.Diagnostics.EventLog/9.0.11": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-2Us/NchH6SM69NYWzf8NRyeftdv3ILso8LMiMdAjT7ECTiZKzddiXWhAyQj6ZzbddoAOHS9GdlPbAAkwCPID3Q==",
-      "path": "system.diagnostics.eventlog/9.0.11",
-      "hashPath": "system.diagnostics.eventlog.9.0.11.nupkg.sha512"
-    },
     "System.IdentityModel.Tokens.Jwt/7.7.1": {
       "type": "package",
       "serviceable": true,
@@ -894,13 +654,6 @@
       "sha512": "sha512-BVYuec3jV23EMRDeR7Dr1/qhx7369dZzJ9IWy2xylvb4YfXsrUxspWc4UWYid/tj4zZK58uGZqn2WQiaDMhmAg==",
       "path": "system.memory.data/8.0.1",
       "hashPath": "system.memory.data.8.0.1.nupkg.sha512"
-    },
-    "System.Security.Cryptography.Pkcs/10.0.13": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-a+EovgC1fBnwdlQ6cn3j4JFBfKqiFaFvoAhjisOoSvazLAcIznaBzPQP0oYnvccmeXfqUH1KebVZOxSeH6rMaw==",
-      "path": "system.security.cryptography.pkcs/10.0.13",
-      "hashPath": "system.security.cryptography.pkcs.10.0.13.nupkg.sha512"
     },
     "System.Security.Cryptography.ProtectedData/9.0.11": {
       "type": "package",

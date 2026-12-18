@@ -6,7 +6,7 @@ namespace BloodBank.BLL.Services;
 
 public class DonorService(
     IBloodRequestRepository requests,
-    IUserRepository users) : IDonorService
+    IUserRepository users,IProfileRepository profilerepo) : IDonorService
 {
     public Task<List<BloodRequest>> GetReceivedRequestsAsync(Guid id)
         => requests.GetForDonorAsync(id);
@@ -43,6 +43,7 @@ public class DonorService(
     {
 
         var donor = await GetDonorByIdAsync(id);
+        var profileinfo = await profilerepo.GetByUserIdAsync(id);
 
         if (donor == null)
             return null;
@@ -81,7 +82,39 @@ public class DonorService(
             NextAvailableDate = nextAvailableDate,
             CanDonate = canDonate,
 
-            IsReady = canDonate && donor.IsAvailable
+            IsReady = canDonate && donor.IsAvailable,
+
+            ProfileImage = profileinfo?.ProfileImage
         };
     }
+
+
+
+    public async Task<DonationHistoryDTO> GetDonationHistoryAsync(Guid donorId)
+    {
+        var request = await requests.GetForDonorAsync(donorId);
+
+        var completedDonations = request
+            .Where(r => r.Status == "Completed")
+            .OrderByDescending(r => r.RequiredDate)
+            .Select(r => new DonationHistoryItemDTO
+            {
+                RequestId = r.Id,
+                DonationDate = r.RequiredDate,
+                ReceiverName = r.Receiver.UserName,
+                Status = r.Status
+            })
+            .ToList();
+
+        var donor = await users.GetByIdAsync(donorId);
+
+        return new DonationHistoryDTO
+        {
+            TotalDonations = completedDonations.Count,
+            BloodGroup=donor.BloodGroup,
+            Donations = completedDonations
+        };
+    }
+
+
 }

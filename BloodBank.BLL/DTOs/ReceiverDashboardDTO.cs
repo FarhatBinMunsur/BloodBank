@@ -18,6 +18,7 @@ namespace BloodBank.BLL.DTOs
         public int AcceptedRequests { get; set; }
         public int CancelledRequests { get; set; }
 
+        public string? ProfileImage { get; set; }
         // Recent request information
         public List<ReceiverRecentRequestDTO> RecentRequests { get; set; } = new();
     }

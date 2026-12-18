@@ -27,6 +27,8 @@ public static class DependencyInjection
 
         services.AddScoped<INotificationRepository, NotificationRepository>();
 
+        services.AddScoped<IProfileService, ProfileService>();
+
         return services;
     }
 }

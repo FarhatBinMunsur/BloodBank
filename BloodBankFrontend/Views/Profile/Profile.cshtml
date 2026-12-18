@@ -1,0 +1,197 @@
+﻿@model BloodBankFrontend.Models.ProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-person-circle text-danger me-2"></i>
+                My Profile
+            </h2>
+
+            <p class="text-muted mb-0">
+                Manage your personal information.
+            </p>
+        </div>
+
+        <a asp-controller="Profile"
+           asp-action="EditProfile"
+           class="btn btn-danger px-4 rounded-3">
+
+            <i class="bi bi-pencil-square me-2"></i>
+            Edit Profile
+
+        </a>
+
+    </div>
+
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+        <!-- Profile Header -->
+        <div class="bg-danger bg-opacity-10 p-4">
+
+            <div class="d-flex align-items-center gap-4 flex-wrap">
+
+                @if (!string.IsNullOrEmpty(Model.ProfileImage))
+                {
+                    <img src="@Model.ProfileImage"
+                         class="rounded-circle border border-4 border-white shadow"
+                         width="120"
+                         height="120"
+                         style="object-fit:cover;" />
+                }
+                else
+                {
+                    <div class="rounded-circle bg-danger text-white
+                        d-flex align-items-center justify-content-center
+                        border border-4 border-white shadow"
+                         style="width:120px;height:120px;">
+
+                        <i class="bi bi-person-fill fs-1"></i>
+
+                    </div>
+                }
+
+                <div>
+
+                    <h3 class="fw-bold mb-1">
+                        @Model.UserName
+                    </h3>
+
+                    <p class="text-muted mb-2">
+                        @Model.Email
+                    </p>
+
+                    <span class="badge bg-danger rounded-pill px-3 py-2">
+                        @Model.Role
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Personal Information -->
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-4">
+                <i class="bi bi-person-lines-fill text-danger me-2"></i>
+                Personal Information
+            </h5>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Full Name
+                    </label>
+
+                    <h6 class="fw-semibold">
+                        @Model.UserName
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Email Address
+                    </label>
+
+                    <h6 class="fw-semibold">
+                        @Model.Email
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Phone Number
+                    </label>
+
+                    <h6 class="fw-semibold">
+                        @Model.PhoneNumber
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Location
+                    </label>
+
+                    <h6 class="fw-semibold">
+                        @Model.Location
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Account Role
+                    </label>
+
+                    <h6 class="fw-semibold">
+                        @Model.Role
+                    </h6>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="text-muted small mb-1">
+                        Blood Group
+                    </label>
+
+                    <h6 class="fw-bold text-danger">
+                        @(string.IsNullOrEmpty(Model.BloodGroup)
+                            ? "Not specified"
+                            : Model.BloodGroup)
+                    </h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

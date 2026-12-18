@@ -34,5 +34,7 @@ namespace BloodBank.DAL.Models
         public string Location {  get; set; }
 
         public bool IsAvailable{ get; set; }=false;
+
+        public Profile? Profile { get; set; }
     }
 }

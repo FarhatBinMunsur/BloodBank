@@ -9,4 +9,5 @@ public interface IDonorService {
 
     Task<DonorDashboardDTO?>GetDashboardAsync(Guid id);
 
+    Task<DonationHistoryDTO> GetDonationHistoryAsync(Guid donorId);
 }

@@ -21,4 +21,6 @@
     public DateTime? NextAvailableDate { get; set; }
 
     public bool CanDonate { get; set; }
+
+    public string? ProfileImage { get; set; }
 }

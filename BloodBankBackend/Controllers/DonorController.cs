@@ -100,5 +100,13 @@ namespace BloodBankBackend.Controllers
 
             return Ok(result);
         }
+
+        [HttpGet("DonationHistory")]
+        public async Task<IActionResult> DonationHistory(Guid id)
+        {
+            var result = await donorService.GetDonationHistoryAsync(id);
+
+            return Ok(result);
+        }
     }
 }

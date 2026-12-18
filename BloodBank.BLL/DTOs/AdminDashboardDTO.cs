@@ -20,5 +20,7 @@ namespace BloodBank.BLL.DTOs
         public int TotalRequests { get; set; }
         public int AcceptedRequests { get; set; }
         public int PendingRequests { get; set; }
+
+        public string? ProfileImage { get; set; }
     }
 }

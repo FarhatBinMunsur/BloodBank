@@ -127,7 +127,9 @@ namespace BloodBankFrontend.Controllers
         [AllowAnonymous]
         public IActionResult AccessDenied()
         {
-            return View();
+            string role = HttpContext.Session.GetString("Role");
+
+            return View("AccessDenied",role);
         }
     }
 }

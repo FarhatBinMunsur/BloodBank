@@ -343,8 +343,10 @@ D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBan
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Azure.Core.dll
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Azure.Identity.dll
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Humanizer.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Microsoft.Build.Framework.dll
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll
@@ -499,7 +501,7 @@ D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBan
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\scopedcss\scopedcss.cache
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\scopedcss\bundle\BloodBankBackend.styles.css
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\compressed\h5ie3qrdfw-{0}-rjdcloqhyr-rjdcloqhyr.gz
-D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\compressed\8zfq6k3i6j-{0}-rnfnec30xd-rnfnec30xd.gz
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\compressed\8zfq6k3i6j-{0}-quxq2gocq4-quxq2gocq4.gz
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\compressed\s82eosuch1-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\compressed\ffr6t52q7w-{0}-s4lgjzma9z-s4lgjzma9z.gz
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\staticwebassets.build.json
@@ -513,5 +515,3 @@ D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBan
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\BloodBankBackend.pdb
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\BloodBankBackend.genruntimeconfig.cache
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\obj\Debug\net10.0\ref\BloodBankBackend.dll
-D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
-D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankBackend\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll

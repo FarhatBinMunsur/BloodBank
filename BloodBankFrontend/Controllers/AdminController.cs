@@ -25,19 +25,28 @@ namespace BloodBankFrontend.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> ManageUser()
+        public async Task<IActionResult> ManageUser(string? role)
         {
-            var url = "http://localhost:5138/api/Admin/getalluser";
+            if (string.IsNullOrEmpty(role))
+            {
+                role = "All";
+            }
 
-            var response= await client.GetAsync(url);
+            var url = $"http://localhost:5138/api/Admin/getalluser?role={role}";
+
+            var response = await client.GetAsync(url);
 
             if (!response.IsSuccessStatusCode)
             {
                 return View(new List<UserViewModel>());
             }
 
-            var users=await response.Content.ReadFromJsonAsync<List<UserViewModel>>();
-            return View(users);
+            var users = await response.Content
+                .ReadFromJsonAsync<List<UserViewModel>>();
+
+            ViewBag.SelectedRole = role;
+
+            return View(users ?? new List<UserViewModel>());
         }
 
 

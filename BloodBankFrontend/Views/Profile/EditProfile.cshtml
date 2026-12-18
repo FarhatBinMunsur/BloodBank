@@ -1,0 +1,257 @@
+﻿@model BloodBankFrontend.Models.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="container">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            <i class="bi bi-pencil-square text-danger me-2"></i>
+            Edit Profile
+        </h2>
+
+        <p class="text-muted">
+            Update personal information.
+        </p>
+
+    </div>
+
+
+    <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-body p-4">
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.Error
+                </div>
+            }
+
+
+            <form asp-controller="Profile"
+                  asp-action="EditProfile"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+
+                <!-- Profile Image -->
+                <div class="text-center mb-4">
+
+                    @if (!string.IsNullOrEmpty(Model.ProfileImage))
+                    {
+                        <img id="profilePreview"
+                             src="@Model.ProfileImage"
+                             class="rounded-circle shadow border"
+                             width="130"
+                             height="130"
+                             style="object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <div id="defaultProfile"
+                             class="rounded-circle bg-danger text-white
+                            d-flex align-items-center justify-content-center
+                            mx-auto shadow"
+                             style="width:130px;height:130px;">
+
+                            <i class="bi bi-person-fill fs-1"></i>
+
+                        </div>
+
+                        <img id="profilePreview"
+                             class="rounded-circle shadow border d-none"
+                             width="130"
+                             height="130"
+                             style="object-fit:cover;" />
+                    }
+
+                    <div class="mt-3">
+
+                        <label for="Image"
+                               class="btn btn-outline-danger">
+
+                            <i class="bi bi-camera me-2"></i>
+                            Change Picture
+
+                        </label>
+
+                        <input asp-for="Image"
+                               type="file"
+                               accept=".jpg,.jpeg,.png,.webp"
+                               class="d-none"
+                               id="Image" />
+
+                        <div class="text-muted small mt-2">
+                            JPG, PNG or WEBP. Maximum 2 MB.
+                        </div>
+
+                        <span asp-validation-for="Image"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <hr />
+
+
+                <!-- Username -->
+                <div class="mb-3">
+
+                    <label asp-for="UserName"
+                           class="form-label fw-semibold">
+                        Full Name
+                    </label>
+
+                    <input asp-for="UserName"
+                           class="form-control"
+                           placeholder="Enter your name" />
+
+                    <span asp-validation-for="UserName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Email Address
+                    </label>
+
+                    <input value="@Model.Email"
+                           class="form-control bg-light"
+                           readonly />
+
+                    <small class="text-muted">
+                        Email cannot be changed here.
+                    </small>
+
+                </div>
+
+
+                <!-- Phone -->
+                <div class="mb-3">
+
+                    <label asp-for="PhoneNumber"
+                           class="form-label fw-semibold">
+                        Phone Number
+                    </label>
+
+                    <input asp-for="PhoneNumber"
+                           class="form-control"
+                           placeholder="Enter phone number" />
+
+                    <span asp-validation-for="PhoneNumber"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- Location -->
+                <div class="mb-3">
+
+                    <label asp-for="Location"
+                           class="form-label fw-semibold">
+                        Location
+                    </label>
+
+                    <input asp-for="Location"
+                           class="form-control"
+                           placeholder="Enter your location" />
+
+                    <span asp-validation-for="Location"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- Blood Group -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Blood Group
+                    </label>
+
+                    <input value="@(Model.BloodGroup ?? "Not specified")"
+                           class="form-control bg-light"
+                           readonly />
+
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end gap-2 mt-4">
+
+                    <a asp-controller="Profile"
+                       asp-action="Profile"
+                       class="btn btn-light border px-4">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-danger px-4">
+
+                        <i class="bi bi-check-circle me-2"></i>
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        document.getElementById("Image").addEventListener("change", function (event) {
+
+            const file = event.target.files[0];
+
+            if (!file) return;
+
+            const preview = document.getElementById("profilePreview");
+
+            const defaultProfile = document.getElementById("defaultProfile");
+
+            preview.src = URL.createObjectURL(file);
+
+            preview.classList.remove("d-none");
+
+            if (defaultProfile) {
+                defaultProfile.classList.add("d-none");
+            }
+
+        });
+
+    </script>
+
+}

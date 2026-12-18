@@ -47,6 +47,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9ub3JcRGFzaGJvYXJkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Donor/DonationHistory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9ub3JcRG9uYXRpb25IaXN0b3J5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Donor/DonorsBloodRequests.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9ub3JcRG9ub3JzQmxvb2RSZXF1ZXN0cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -63,8 +67,20 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Login/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9naW5cQWNjZXNzRGVuaWVkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Login/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9naW5cTG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Profile/EditProfile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZVxFZGl0UHJvZmlsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Profile/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZVxQcm9maWxlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/AIUB/AIUB 9th(Fall 26-27) Semester/Advance Prog. with .NET/BloodBank/BloodBankFrontend/Views/Receiver/DashBoard.cshtml]

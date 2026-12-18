@@ -227,7 +227,6 @@ D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBan
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\scopedcss\projectbundle\BloodBankFrontend.bundle.scp.css
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\compressed\jbevfto481-{0}-rjdcloqhyr-rjdcloqhyr.gz
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\compressed\g6ho4qh1kr-{0}-g53cii6jcy-g53cii6jcy.gz
-D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\compressed\xf95p4wn6c-{0}-jazvig87ea-jazvig87ea.gz
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\compressed\yzprg5q552-{0}-61n19gt1b8-61n19gt1b8.gz
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\compressed\mx8zagn4l1-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\compressed\88j5nr5ug1-{0}-bqjiyaj88i-bqjiyaj88i.gz
@@ -304,3 +303,4 @@ D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBan
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\BloodBankFrontend.genruntimeconfig.cache
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\ref\BloodBankFrontend.dll
 D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\BloodBan.A58BDD94.Up2Date
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Debug\net10.0\compressed\xf95p4wn6c-{0}-qjlh704gwo-qjlh704gwo.gz

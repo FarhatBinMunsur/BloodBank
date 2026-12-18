@@ -1,14 +1,31 @@
+using AutoMapper;
 using Azure.Core;
 using BloodBank.BLL.DTOs;
 using BloodBank.DAL.Models;
 using BloodBank.DAL.Repositories;
 namespace BloodBank.BLL.Services;
 
-public class AdminService(IUserRepository users,IBloodRequestRepository requests) : IAdminService
+public class AdminService(IUserRepository users,IBloodRequestRepository requests,IProfileRepository profile) : IAdminService
 {
     public Task<List<User>> GetAdminsAsync() => users.GetByRoleAsync("Admin");
-    public async Task<List<User>> GetNonAdminsAsync() =>
-        (await users.GetAllAsync()).Where(x => x.Role == "Donor" || x.Role == "Receiver").ToList();
+    
+    public async Task<List<User>> GetNonAdminsAsync(string? role)
+    {
+        var usersList = await users.GetAllAsync();
+
+        if (string.IsNullOrEmpty(role) || role == "All")
+        {
+            return usersList
+                .Where(x => x.Role == "Donor" || x.Role == "Receiver")
+                .ToList();
+        }
+
+        return usersList
+            .Where(x => x.Role == role &&
+                       (x.Role == "Donor" || x.Role == "Receiver"))
+            .ToList();
+    }
+
     public Task<User?> GetByIdAsync(Guid id) => users.GetByIdAsync(id);
     public async Task<bool> UpdateAsync(User input)
     {
@@ -39,12 +56,20 @@ public class AdminService(IUserRepository users,IBloodRequestRepository requests
         // Get all blood requests
         var allRequests = await requests.GetAllAsync();
 
+        var profileinfo = await profile.GetByUserIdAsync(id);
+        Console.WriteLine($"Admin ID: {id}");
+        Console.WriteLine($"Profile Found: {profileinfo != null}");
+        Console.WriteLine($"Image Path: {profileinfo?.ProfileImage}");
+
         return new AdminDashboardDTO
         {
             // Admin Details
             Name = admin.UserName,
             Email = admin.Email,
             PhoneNumber = admin.PhoneNumber,
+            ProfileImage = profileinfo?.ProfileImage,
+
+
 
             // User Statistics
             TotalDonors = allUsers.Count(u => u.Role == "Donor"),
@@ -56,5 +81,9 @@ public class AdminService(IUserRepository users,IBloodRequestRepository requests
             AcceptedRequests = allRequests.Count(r => r.Status == "Accepted"),
             PendingRequests = allRequests.Count(r => r.Status == "Pending")
         };
+
+        
+
     }
+
 }

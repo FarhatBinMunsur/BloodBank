@@ -22,7 +22,7 @@ namespace BloodBank.DAL.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("BloodBankBackend.Models.BloodRequest", b =>
+            modelBuilder.Entity("BloodBank.DAL.Models.BloodRequest", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -75,7 +75,7 @@ namespace BloodBank.DAL.Migrations
                     b.ToTable("BloodRequests");
                 });
 
-            modelBuilder.Entity("BloodBankBackend.Models.Notification", b =>
+            modelBuilder.Entity("BloodBank.DAL.Models.Notification", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -122,7 +122,27 @@ namespace BloodBank.DAL.Migrations
                     b.ToTable("Notifications");
                 });
 
-            modelBuilder.Entity("BloodBankBackend.Models.User", b =>
+            modelBuilder.Entity("BloodBank.DAL.Models.Profile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ProfileImage")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Profiles");
+                });
+
+            modelBuilder.Entity("BloodBank.DAL.Models.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -167,15 +187,15 @@ namespace BloodBank.DAL.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("BloodBankBackend.Models.BloodRequest", b =>
+            modelBuilder.Entity("BloodBank.DAL.Models.BloodRequest", b =>
                 {
-                    b.HasOne("BloodBankBackend.Models.User", "Donor")
+                    b.HasOne("BloodBank.DAL.Models.User", "Donor")
                         .WithMany()
                         .HasForeignKey("DonorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("BloodBankBackend.Models.User", "Receiver")
+                    b.HasOne("BloodBank.DAL.Models.User", "Receiver")
                         .WithMany()
                         .HasForeignKey("ReceiverId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -186,21 +206,21 @@ namespace BloodBank.DAL.Migrations
                     b.Navigation("Receiver");
                 });
 
-            modelBuilder.Entity("BloodBankBackend.Models.Notification", b =>
+            modelBuilder.Entity("BloodBank.DAL.Models.Notification", b =>
                 {
-                    b.HasOne("BloodBankBackend.Models.BloodRequest", "BloodRequest")
+                    b.HasOne("BloodBank.DAL.Models.BloodRequest", "BloodRequest")
                         .WithMany()
                         .HasForeignKey("BloodRequestId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("BloodBankBackend.Models.User", "Receiver")
+                    b.HasOne("BloodBank.DAL.Models.User", "Receiver")
                         .WithMany()
                         .HasForeignKey("ReceiverId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("BloodBankBackend.Models.User", "Sender")
+                    b.HasOne("BloodBank.DAL.Models.User", "Sender")
                         .WithMany()
                         .HasForeignKey("SenderId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -211,6 +231,22 @@ namespace BloodBank.DAL.Migrations
                     b.Navigation("Receiver");
 
                     b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("BloodBank.DAL.Models.Profile", b =>
+                {
+                    b.HasOne("BloodBank.DAL.Models.User", "User")
+                        .WithOne("Profile")
+                        .HasForeignKey("BloodBank.DAL.Models.Profile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("BloodBank.DAL.Models.User", b =>
+                {
+                    b.Navigation("Profile");
                 });
 #pragma warning restore 612, 618
         }

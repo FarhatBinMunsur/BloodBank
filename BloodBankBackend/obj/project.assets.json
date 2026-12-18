@@ -1177,7 +1177,10 @@
         },
         "runtime": {
           "bin/placeholder/BloodBank.BLL.dll": {}
-        }
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
       },
       "BloodBank.DAL/1.0.0": {
         "type": "project",

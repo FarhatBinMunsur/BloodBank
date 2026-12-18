@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BloodBank.BLL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7ae3a48e66a22516a685a79532e7ce92bf0a8239")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+16c6a7bae7430fc509e0037fa67e8df924e6fe72")]
 [assembly: System.Reflection.AssemblyProductAttribute("BloodBank.BLL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BloodBank.BLL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

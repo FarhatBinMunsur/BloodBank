@@ -16,6 +16,7 @@ namespace BloodBank.DAL.EF
 
         public DbSet<Notification> Notifications { get; set; }
 
+        public DbSet<Profile> Profiles { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -51,6 +52,12 @@ namespace BloodBank.DAL.EF
                 .WithMany()
                 .HasForeignKey(n => n.BloodRequestId)
                 .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<User>()
+                .HasOne(u => u.Profile)
+                .WithOne(p => p.User)
+                .HasForeignKey<Profile>(p => p.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

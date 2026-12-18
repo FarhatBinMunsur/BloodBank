@@ -11,6 +11,7 @@ public class ReceiverDashboardViewModel
     public int PendingRequests { get; set; }
     public int AcceptedRequests { get; set; }
     public int CancelledRequests { get; set; }
+    public string? ProfileImage { get; set; }
 
     public List<ReceiverRecentRequestViewModel> RecentRequests { get; set; }
         = new();
@@ -22,4 +23,5 @@ public class ReceiverRecentRequestViewModel
     public string BloodGroup { get; set; }
     public string Status { get; set; }
     public DateTime? CreatedAt { get; set; }
+
 }

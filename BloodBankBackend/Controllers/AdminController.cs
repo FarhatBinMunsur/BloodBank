@@ -70,14 +70,9 @@ namespace BloodBankBackend.Controllers
         }
 
         [HttpGet("getalluser")]
-        public async Task<IActionResult> GetAllUsers()
+        public async Task<IActionResult> GetAllUsers(string? role)
         {
-            var users = await service.GetNonAdminsAsync();
-
-            if (users.Count == 0)
-            {
-                return NotFound();
-            }
+            var users = await service.GetNonAdminsAsync(role);
 
             return Ok(users);
         }

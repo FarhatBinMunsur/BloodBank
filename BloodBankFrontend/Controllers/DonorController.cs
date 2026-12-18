@@ -204,5 +204,30 @@ namespace BloodBankFrontend.Controllers
             return View(dashboard);
         }
 
+
+        public async Task<IActionResult> DonationHistory()
+        {
+            var donorId = HttpContext.Session.GetString("Id");
+
+            if (string.IsNullOrEmpty(donorId))
+            {
+                return RedirectToAction("Login", "Login");
+            }
+
+            var url = $"api/Donor/DonationHistory?id={donorId}";
+
+            var response = await client.GetAsync(url);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                TempData["Error"] = "Unable to load donation history.";
+                return View(new DonationHistoryViewModel());
+            }
+
+            var result = await response.Content
+                .ReadFromJsonAsync<DonationHistoryViewModel>();
+
+            return View(result ?? new DonationHistoryViewModel());
+        }
     }
 }

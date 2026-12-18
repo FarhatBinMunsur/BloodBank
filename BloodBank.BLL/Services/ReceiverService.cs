@@ -3,7 +3,7 @@ using BloodBank.BLL.DTOs;
 using BloodBank.DAL.Models;
 using BloodBank.DAL.Repositories;
 namespace BloodBank.BLL.Services;
-public class ReceiverService(IBloodRequestRepository requests, IUserRepository users) : IReceiverService
+public class ReceiverService(IBloodRequestRepository requests, IUserRepository users,IProfileRepository profileRepository) : IReceiverService
 {
     public Task<List<User>> GetDonorsAsync(string? bloodGroup=null) => users.GetDonorsByBloodGroupAsync(bloodGroup);
     public async Task<User?> GetDonorAsync(Guid id) {
@@ -15,6 +15,7 @@ public class ReceiverService(IBloodRequestRepository requests, IUserRepository u
         // Get receiver information
         var receiver = await users.GetByIdAsync(id);
 
+        var profileinfo = await profileRepository.GetByUserIdAsync(id);
         if (receiver == null || receiver.Role != "Receiver")
             return null;
 
@@ -55,7 +56,8 @@ public class ReceiverService(IBloodRequestRepository requests, IUserRepository u
                 r => r.Status == "Cancelled"),
 
             // Latest 2 requests
-            RecentRequests = recentRequests
+            RecentRequests = recentRequests,
+            ProfileImage = profileinfo?.ProfileImage
         };
     }
 

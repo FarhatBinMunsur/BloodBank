@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace BloodBank.BLL.Mappings
 {
-    public class AppMapping : Profile
+    public class AppMapping : AutoMapper.Profile
     {
         public AppMapping() {
             
