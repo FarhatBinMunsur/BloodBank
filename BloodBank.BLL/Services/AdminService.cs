@@ -29,9 +29,17 @@ public class AdminService(IUserRepository users,IBloodRequestRepository requests
     public Task<User?> GetByIdAsync(Guid id) => users.GetByIdAsync(id);
     public async Task<bool> UpdateAsync(User input)
     {
-        var item = await users.GetByIdAsync(input.Id); if (item == null) return false;
-        item.UserName = input.UserName; item.Email = input.Email; item.PhoneNumber = input.PhoneNumber; item.Location = input.Location;
-        await users.UpdateAsync(item); return true;
+        var item = await users.GetByIdAsync(input.Id);
+        
+        if (item == null) return false;
+        
+        item.UserName = input.UserName; 
+        item.Email = input.Email; 
+        item.PhoneNumber = input.PhoneNumber; 
+        item.Location = input.Location;
+        
+        await users.UpdateAsync(item); 
+        return true;
     }
     public async Task<(bool Success, string? Error)> DeleteAsync(Guid id)
     {
@@ -79,7 +87,8 @@ public class AdminService(IUserRepository users,IBloodRequestRepository requests
             // Request Statistics
             TotalRequests = allRequests.Count,
             AcceptedRequests = allRequests.Count(r => r.Status == "Accepted"),
-            PendingRequests = allRequests.Count(r => r.Status == "Pending")
+            PendingRequests = allRequests.Count(r => r.Status == "Pending"),
+            CompletedRequests=allRequests.Count(r=>r.Status=="Completed")
         };
 
         

@@ -11,10 +11,7 @@ namespace BloodBankBackend.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [Authorize(Roles ="Receiver")]
-    public class ReceiverController(
-        IReceiverService receiverService,
-        IBloodRequestService requestService,
-        IMapper mapper) : ControllerBase
+    public class ReceiverController(IReceiverService receiverService,IBloodRequestService requestService,IMapper mapper) : ControllerBase
     {
         [HttpGet]
         public IActionResult DashBoard()
@@ -93,7 +90,7 @@ namespace BloodBankBackend.Controllers
             return Ok(result);
         }
 
-        [HttpPost("CompleteRequest/{requestId:guid}")]
+        [HttpPost("CompleteRequest/{requestId}")]
         public async Task<IActionResult> CompleteRequest(Guid requestId)
         {
             // Get the logged-in receiver's ID from JWT claims
@@ -112,11 +109,11 @@ namespace BloodBankBackend.Controllers
             if (!result)
             {
                 return BadRequest(
-                    "Request cannot be completed. It may not exist, may not belong to you, or may not be accepted."
+                    "Request cannot be completed. It may not exist or not belong to you or not be accepted."
                 );
             }
 
-            return Ok("Blood donation marked as completed successfully.");
+            return Ok("marked completed successfully.");
         }
     }
 }

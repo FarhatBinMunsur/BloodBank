@@ -16,7 +16,7 @@ public class DonorService(
     {
         var user = await users.GetByIdAsync(id);
 
-        if (user == null || user.Role != "Donor")
+        if (user == null || user.Role != "Donor" || user.LastDonate.Value >= DateTime.Now.AddMonths(-3))
             return false;
 
         user.IsAvailable = available;

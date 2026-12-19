@@ -172,14 +172,14 @@ namespace BloodBankFrontend.Controllers
 
             if (!Guid.TryParse(userId, out Guid id))
             {
-                return RedirectToAction("Index", "Login");
+                return RedirectToAction("Login", "Login");
             }
 
             var response = await client.GetAsync($"http://localhost:5138/api/Admin/Dashboard?id={id}");
 
             if (!response.IsSuccessStatusCode)
             {
-                return RedirectToAction("Index", "Login");
+                return RedirectToAction("Login", "Login");
             }
 
             var data = await response.Content.ReadFromJsonAsync<AdminDashboardViewModel>();

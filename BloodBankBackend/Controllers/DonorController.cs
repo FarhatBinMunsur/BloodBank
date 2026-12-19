@@ -43,7 +43,7 @@ namespace BloodBankBackend.Controllers
                 return NotFound("Request not found.");
             }
 
-            if (request.Status == "Rejected" || request.Status == "Cancelled")
+            if (request.Status == "Rejected" || request.Status == "Cancelled" || request.Status=="Completed")
             {
                 return BadRequest($"Cannot accept this request because it is already {request.Status}.");
             }
@@ -66,6 +66,21 @@ namespace BloodBankBackend.Controllers
         [HttpPut("RejectRequest")]
         public async Task<IActionResult> RejectRequest(Guid id)
         {
+
+            var requests = await requestService.GetAllAsync();
+
+            var request = requests.FirstOrDefault(r => r.Id == id);
+
+            if (request == null)
+            {
+                return NotFound("Request not found.");
+            }
+
+            if (request.Status != "Pending")
+            {
+                return BadRequest("Not a Pending req.Cant Reject.");
+            }
+
             var result = await requestService.ChangeStatusAsync(id, "Rejected");
 
             if (!result)
@@ -83,14 +98,14 @@ namespace BloodBankBackend.Controllers
 
             if (!result)
             {
-                return NotFound();
+                return NotFound("Last Donation time is less than 3 month.");
             }
 
             return Ok();
         }
 
         [HttpGet("Dashboard")]
-        [AllowAnonymous]
+        //[AllowAnonymous]
         public async Task<IActionResult> Dashboard(Guid id)
         {
             var result = await donorService.GetDashboardAsync(id);

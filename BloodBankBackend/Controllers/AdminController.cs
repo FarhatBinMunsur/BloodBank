@@ -2,6 +2,7 @@
 using BloodBank.DAL.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Client.NativeInterop;
 
 namespace BloodBankBackend.Controllers
 {
@@ -48,7 +49,7 @@ namespace BloodBankBackend.Controllers
 
             if (user == null)
             {
-                return NotFound();
+                return NotFound("Admin not found");
             }
 
             return Ok(user);
@@ -61,7 +62,8 @@ namespace BloodBankBackend.Controllers
 
             if (!updated)
             {
-                return NotFound();
+                
+                return BadRequest("Admin not found");
             }
 
             var admin = await service.GetByIdAsync(user.Id);
@@ -78,7 +80,7 @@ namespace BloodBankBackend.Controllers
         }
 
         [HttpGet("Dashboard")]
-        [Authorize(Roles = "Admin")]
+        
         public async Task<IActionResult> Dashboard(Guid id)
         {
             var result = await service.GetDashboardAsync(id);

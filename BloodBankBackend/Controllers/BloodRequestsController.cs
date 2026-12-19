@@ -47,14 +47,22 @@ namespace BloodBankBackend.Controllers
         [HttpGet("CancelRequest")]
         public async Task<IActionResult> CancelRequest(Guid id)
         {
-            var result = await service.ChangeStatusAsync(id, "Cancelled");
-
-            if (!result)
+            
+            var req = await service.GetAllAsync();
+            var treq=req.FirstOrDefault(r=>r.Id==id);
+            
+            if (treq.Status != "Pending")
             {
-                return NotFound();
+                return BadRequest("Not pending req.");
             }
 
-            return Ok();
+            var result = await service.ChangeStatusAsync(id, "Cancelled");
+            if (!result)
+            {
+                return BadRequest("Error");
+            }
+
+            return Ok(treq);
         }
     }
 }

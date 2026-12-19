@@ -14,6 +14,8 @@
         public int AcceptedRequests { get; set; }
         public int PendingRequests { get; set; }
 
+        public int CompletedRequests { get; set; }
+
         public string? ProfileImage { get; set; }
     }
 }
