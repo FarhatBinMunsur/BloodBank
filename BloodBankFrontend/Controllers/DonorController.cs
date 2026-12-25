@@ -39,13 +39,15 @@ namespace BloodBankFrontend.Controllers
         {
             var donorID = HttpContext.Session.GetString("Id");
 
-            var url = $"http://localhost:5138/api/Donor/ReceivedRequsts?id={donorID}";
+            var url = $"http://farhatblbapi.runasp.net/api/Donor/ReceivedRequsts?id={donorID}";
 
             var response= await client.GetAsync(url);
 
             if (!response.IsSuccessStatusCode)
             {
                 TempData["noData"]="No Requests";
+                return View(new List<ReadReceivedRequestViewModel>());
+
             }
 
             var result= await response.Content.ReadFromJsonAsync<List<ReadReceivedRequestViewModel>>();
@@ -57,7 +59,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public async Task<IActionResult> AcceptRequest(Guid id,Guid senderId,Guid ReceiverId)
         {
-            var url = $"http://localhost:5138/api/Donor/AcceptRequest?id={id}";
+            var url = $"http://farhatblbapi.runasp.net/api/Donor/AcceptRequest?id={id}";
 
 
 
@@ -80,7 +82,7 @@ namespace BloodBankFrontend.Controllers
 
 
 
-            var notificationUrl = $"http://localhost:5138/api/Notification/CreateNotification?Reqid={id}&SenderId={senderId}&ReceiverId={ReceiverId}";
+            var notificationUrl = $"http://farhatblbapi.runasp.net/api/Notification/CreateNotification?Reqid={id}&SenderId={senderId}&ReceiverId={ReceiverId}";
 
             var nresponse = await client.PostAsync(notificationUrl,null);
 
@@ -99,7 +101,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public async Task<IActionResult> RejectRequest(Guid id, Guid senderId, Guid ReceiverId)
         {
-            var url = $"http://localhost:5138/api/Donor/RejectRequest?id={id}";
+            var url = $"http://farhatblbapi.runasp.net/api/Donor/RejectRequest?id={id}";
 
             var response = await client.PutAsync(url,null);
 
@@ -111,7 +113,7 @@ namespace BloodBankFrontend.Controllers
 
             }
 
-            var notificationUrl = $"http://localhost:5138/api/Notification/CreateNotification?Reqid={id}&SenderId={senderId}&ReceiverId={ReceiverId}";
+            var notificationUrl = $"http://farhatblbapi.runasp.net/api/Notification/CreateNotification?Reqid={id}&SenderId={senderId}&ReceiverId={ReceiverId}";
 
             var nresponse = await client.PostAsync(notificationUrl, null);
 
@@ -131,7 +133,7 @@ namespace BloodBankFrontend.Controllers
         {
             var id = HttpContext.Session.GetString("Id");
 
-            var url = $"http://localhost:5138/api/Donor/SetIsReady?id={id}&isReady={isReady}";
+            var url = $"http://farhatblbapi.runasp.net/api/Donor/SetIsReady?id={id}&isReady={isReady}";
 
             var response = await client.PutAsync(url, null);
 
@@ -151,7 +153,7 @@ namespace BloodBankFrontend.Controllers
         public async Task<IActionResult> Notifications()
         {
             var id = HttpContext.Session.GetString("Id");
-            var url = $"http://localhost:5138/api/Notification/ReadNotification?id={id}";
+            var url = $"http://farhatblbapi.runasp.net/api/Notification/ReadNotification?id={id}";
             var response = await client.GetAsync(url);
 
             if (!response.IsSuccessStatusCode)
@@ -188,7 +190,7 @@ namespace BloodBankFrontend.Controllers
                 return RedirectToAction("Login", "Login");
             }
 
-            var url = $"http://localhost:5138/api/Donor/Dashboard?id={id}";
+            var url = $"http://farhatblbapi.runasp.net/api/Donor/Dashboard?id={id}";
 
             var response = await client.GetAsync(url);
 

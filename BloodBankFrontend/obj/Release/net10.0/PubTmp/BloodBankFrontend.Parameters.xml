@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <parameter name="IIS Web Application Name" description="" value="site121325" tags="IisApp">
+    <parameterEntry kind="ProviderPath" scope="IisApp" match="^D:\\AIUB\\AIUB\ 9th\(Fall\ 26-27\)\ Semester\\Advance\ Prog\.\ with\ \.NET\\BloodBank\\BloodBankFrontend\\obj\\Release\\net10\.0\\PubTmp\\Out\\$" />
+  </parameter>
+</parameters>

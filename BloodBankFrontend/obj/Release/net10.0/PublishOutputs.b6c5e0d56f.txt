@@ -1,0 +1,7 @@
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Release\net10.0\PubTmp\Out\BloodBankFrontend.exe
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Release\net10.0\PubTmp\Out\appsettings.Development.json
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Release\net10.0\PubTmp\Out\appsettings.json
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Release\net10.0\PubTmp\Out\BloodBankFrontend.dll
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Release\net10.0\PubTmp\Out\BloodBankFrontend.deps.json
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Release\net10.0\PubTmp\Out\BloodBankFrontend.runtimeconfig.json
+D:\AIUB\AIUB 9th(Fall 26-27) Semester\Advance Prog. with .NET\BloodBank\BloodBankFrontend\obj\Release\net10.0\PubTmp\Out\BloodBankFrontend.pdb

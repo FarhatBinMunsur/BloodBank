@@ -25,7 +25,7 @@ namespace BloodBankFrontend.Controllers
         [HttpPost]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
-            var url = "http://localhost:5138/api/User/Register";
+            var url = "http://farhatblbapi.runasp.net/api/User/Register";
 
             if(model.Role=="Donor" && string.IsNullOrEmpty(model.BloodGroup))
             {

@@ -16,7 +16,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public async Task<IActionResult> Profile()
         {
-            var response = await client.GetAsync("http://localhost:5138/api/Profile");
+            var response = await client.GetAsync("http://farhatblbapi.runasp.net/api/Profile");
 
             if (!response.IsSuccessStatusCode)
             {
@@ -33,7 +33,7 @@ namespace BloodBankFrontend.Controllers
             if (!string.IsNullOrEmpty(model.ProfileImage))
             {
                 model.ProfileImage =
-                    "http://localhost:5138" + model.ProfileImage;
+                    "http://farhatblbapi.runasp.net" + model.ProfileImage;
             }
 
             return View(model);
@@ -43,7 +43,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public async Task<IActionResult> EditProfile()
         {
-            var response = await client.GetAsync("http://localhost:5138/api/Profile");
+            var response = await client.GetAsync("http://farhatblbapi.runasp.net/api/Profile");
 
             if (!response.IsSuccessStatusCode)
                 return NotFound();
@@ -57,7 +57,7 @@ namespace BloodBankFrontend.Controllers
             if (!string.IsNullOrEmpty(model.ProfileImage))
             {
                 model.ProfileImage =
-                    "http://localhost:5138" + model.ProfileImage;
+                    "http://farhatblbapi.runasp.net" + model.ProfileImage;
             }
 
             return View(model);
@@ -110,7 +110,7 @@ namespace BloodBankFrontend.Controllers
             }
 
             var response = await client.PutAsync(
-                "http://localhost:5138/api/Profile/Update",
+                "http://farhatblbapi.runasp.net/api/Profile/Update",
                 content
             );
 

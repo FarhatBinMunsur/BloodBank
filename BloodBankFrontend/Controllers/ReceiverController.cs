@@ -21,7 +21,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public async Task<IActionResult> FindDonors()
         {
-            var url = "http://localhost:5138/api/Receiver/getdonors";
+            var url = "http://farhatblbapi.runasp.net/api/Receiver/getdonors";
 
             var response = await client.GetAsync(url);
 
@@ -40,7 +40,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public async Task<IActionResult> DonorDetails(Guid id)
         {
-            var url = $"http://localhost:5138/api/Receiver/GetDetailsOfDonor?id={id}";
+            var url = $"http://farhatblbapi.runasp.net/api/Receiver/GetDetailsOfDonor?id={id}";
 
             var response = await client.GetAsync(url);
 
@@ -72,7 +72,7 @@ namespace BloodBankFrontend.Controllers
 
             if (!ModelState.IsValid) {
 
-                //var donor = await client.GetFromJsonAsync<UserViewModel>($"http://localhost:5138/api/Receiver/GetDetailsOfDonor?id={model.Request.DonorId}");
+                //var donor = await client.GetFromJsonAsync<UserViewModel>($"http://farhatblbapi.runasp.net/api/Receiver/GetDetailsOfDonor?id={model.Request.DonorId}");
                 ////return View("DonorDetails", donor);
 
                 //model.Donor = donor;
@@ -92,7 +92,7 @@ namespace BloodBankFrontend.Controllers
       .ToList();
 
                 var donor = await client.GetFromJsonAsync<UserViewModel>(
-                    $"http://localhost:5138/api/Receiver/GetDetailsOfDonor?id={model.Request.DonorId}");
+                    $"http://farhatblbapi.runasp.net/api/Receiver/GetDetailsOfDonor?id={model.Request.DonorId}");
 
                 model.Donor = donor;
 
@@ -126,7 +126,7 @@ namespace BloodBankFrontend.Controllers
                 AdditionalInformation = model.Request.AdditionalInformation
             };
 
-            var url = "http://localhost:5138/api/BloodRequests/CreateRequest";
+            var url = "http://farhatblbapi.runasp.net/api/BloodRequests/CreateRequest";
 
             var response = await client.PostAsJsonAsync(url, data);
 
@@ -154,7 +154,7 @@ namespace BloodBankFrontend.Controllers
         {
             var receiverId = HttpContext.Session.GetString("Id");
 
-            var url = $"http://localhost:5138/api/Receiver/MyRequest?id={receiverId}";
+            var url = $"http://farhatblbapi.runasp.net/api/Receiver/MyRequest?id={receiverId}";
 
             var response = await client.GetAsync(url);
 
@@ -198,7 +198,7 @@ namespace BloodBankFrontend.Controllers
         public async Task<IActionResult> Notifications()
         {
             var id = HttpContext.Session.GetString("Id");
-            var url = $"http://localhost:5138/api/Notification/ReadNotification?id={id}";
+            var url = $"http://farhatblbapi.runasp.net/api/Notification/ReadNotification?id={id}";
 
             var response = await client.GetAsync(url);
 
@@ -225,7 +225,7 @@ namespace BloodBankFrontend.Controllers
 
         public async Task SendNotification(Guid reqId, Guid senderId, Guid receiverId)
         {
-            var notificationUrl = $"http://localhost:5138/api/Notification/CreateNotification?Reqid={reqId}&SenderId={senderId}&ReceiverId={receiverId}";
+            var notificationUrl = $"http://farhatblbapi.runasp.net/api/Notification/CreateNotification?Reqid={reqId}&SenderId={senderId}&ReceiverId={receiverId}";
 
             var nresponse = await client.PostAsync(notificationUrl, null);
 
@@ -240,7 +240,7 @@ namespace BloodBankFrontend.Controllers
         [HttpPost]
         public async Task<IActionResult> FilterBg(string BgValue)
         {
-            var url = $"http://localhost:5138/api/Receiver/FilterBg?BgValue={Uri.EscapeDataString(BgValue)}";
+            var url = $"http://farhatblbapi.runasp.net/api/Receiver/FilterBg?BgValue={Uri.EscapeDataString(BgValue)}";
 
             var response = await client.GetAsync(url);
 
@@ -289,7 +289,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public async Task<IActionResult> CompleteRequest(Guid id)
         {
-            var response = await client.PostAsync($"http://localhost:5138/api/Receiver/CompleteRequest/{id}",null);
+            var response = await client.PostAsync($"http://farhatblbapi.runasp.net/api/Receiver/CompleteRequest/{id}",null);
 
             if (response.IsSuccessStatusCode)
             {

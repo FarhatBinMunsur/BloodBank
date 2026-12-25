@@ -16,7 +16,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public async Task<IActionResult> setRead(Guid id,string utype)
         {
-            var url = $"http://localhost:5138/api/Notification/setRead?id={id}";
+            var url = $"http://farhatblbapi.runasp.net/api/Notification/setRead?id={id}";
 
             var response=await client.PatchAsync(url,null);
 
@@ -40,7 +40,7 @@ namespace BloodBankFrontend.Controllers
         {
             var id = HttpContext.Session.GetString("Id");
 
-            var url = $"http://localhost:5138/api/Notification/UnreadCount?id={id}";
+            var url = $"http://farhatblbapi.runasp.net/api/Notification/UnreadCount?id={id}";
 
             var response = await client.GetAsync(url);
 

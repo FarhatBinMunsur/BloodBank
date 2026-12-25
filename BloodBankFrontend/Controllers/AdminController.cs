@@ -32,7 +32,7 @@ namespace BloodBankFrontend.Controllers
                 role = "All";
             }
 
-            var url = $"http://localhost:5138/api/Admin/getalluser?role={role}";
+            var url = $"http://farhatblbapi.runasp.net/api/Admin/getalluser?role={role}";
 
             var response = await client.GetAsync(url);
 
@@ -53,7 +53,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public async Task<IActionResult> ManageAdmin()
         {
-            var url = "http://localhost:5138/api/Admin/getAllAdmin";
+            var url = "http://farhatblbapi.runasp.net/api/Admin/getAllAdmin";
 
             var response=await client.GetAsync(url);
 
@@ -76,7 +76,7 @@ namespace BloodBankFrontend.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateAdmin(RegisterViewModel admin)
         {
-            var url = "http://localhost:5138/api/User/register";
+            var url = "http://farhatblbapi.runasp.net/api/User/register";
 
             if (!ModelState.IsValid)
             {
@@ -109,7 +109,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(Guid id)
         {
-            var url = $"http://localhost:5138/api/admin/editadmin?id={id}";
+            var url = $"http://farhatblbapi.runasp.net/api/admin/editadmin?id={id}";
 
             var response = await client.GetAsync(url);
 
@@ -126,7 +126,7 @@ namespace BloodBankFrontend.Controllers
 
         public async Task<IActionResult> Edit(RegisterViewModel user)
         {
-            var url = $"http://localhost:5138/api/admin/editadminPatch";
+            var url = $"http://farhatblbapi.runasp.net/api/admin/editadminPatch";
 
             var response = await client.PatchAsJsonAsync(url, user);
             var result = await response.Content.ReadAsStringAsync();
@@ -148,7 +148,7 @@ namespace BloodBankFrontend.Controllers
         [HttpGet]
         public  async Task<IActionResult> Delete(Guid did,string page)
         {
-            var url = $"http://localhost:5138/api/admin/deleteadmin?id={did}";
+            var url = $"http://farhatblbapi.runasp.net/api/admin/deleteadmin?id={did}";
 
             var response = await client.DeleteAsync(url);
 
@@ -175,7 +175,7 @@ namespace BloodBankFrontend.Controllers
                 return RedirectToAction("Login", "Login");
             }
 
-            var response = await client.GetAsync($"http://localhost:5138/api/Admin/Dashboard?id={id}");
+            var response = await client.GetAsync($"http://farhatblbapi.runasp.net/api/Admin/Dashboard?id={id}");
 
             if (!response.IsSuccessStatusCode)
             {

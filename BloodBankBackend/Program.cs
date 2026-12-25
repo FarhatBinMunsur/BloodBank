@@ -69,7 +69,7 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 // HTTP pipeline
-if (app.Environment.IsDevelopment())
+if (!app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }

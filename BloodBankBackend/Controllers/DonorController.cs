@@ -19,10 +19,10 @@ namespace BloodBankBackend.Controllers
         {
             var requests = await donorService.GetReceivedRequestsAsync(id);
 
-            if (requests.Count == 0)
-            {
-                return NotFound();
-            }
+            //if (requests.Count == 0)
+            //{
+            //    return NotFound();
+            //}
 
             var result = mapper.Map<List<ReadReceivedRequestDto>>(requests);
 

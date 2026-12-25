@@ -25,7 +25,7 @@ builder.Services.AddTransient<JwtTokenHandler>();
 builder.Services
     .AddHttpClient("BloodBankApi", client =>
     {
-        client.BaseAddress = new Uri("http://localhost:5138/");
+        client.BaseAddress = new Uri("http://farhatblbapi.runasp.net");
     })
     .AddHttpMessageHandler<JwtTokenHandler>();
 

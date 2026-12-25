@@ -2,7 +2,7 @@
 
 <h1 class="mb-4">Blood Requests for You</h1>
 
-@if (TempData["noData"]!=null)
+@if (Model==null || !Model.Any())
 {
     <div class="alert alert-info">
         No blood requests have been received yet.
