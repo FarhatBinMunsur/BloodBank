@@ -1,4 +1,8 @@
 ﻿@model DonorDetailsViewModel
+@{
+    ViewData["Title"] = "Donor Details";
+}
+
 @if (ViewBag.Errors != null)
 {
     foreach (var error in ViewBag.Errors)

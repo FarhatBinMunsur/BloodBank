@@ -1,5 +1,9 @@
 ﻿@model List<ReadReceivedRequestViewModel>
 
+@{
+    ViewData["Title"] = "Blood Requests";
+ }
+
 <h1 class="mb-4">Blood Requests for You</h1>
 
 @if (Model==null || !Model.Any())

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BloodBank.BLL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+14b86dd809730dee78d20f36bd857701a78632da")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+78ca8a230c0c845744066e4977d6b29ee925bf64")]
 [assembly: System.Reflection.AssemblyProductAttribute("BloodBank.BLL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BloodBank.BLL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
